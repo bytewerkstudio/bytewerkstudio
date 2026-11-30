@@ -2,31 +2,27 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('js');var L=localStorage.getItem('bw-lang');if(L)document.documentElement.lang=L;</script>
+<script>document.documentElement.classList.add('js');try{var L=localStorage.getItem('bw-lang');if(L==='de'||L==='en')document.documentElement.lang=L;}catch(_){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf9f5">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; connect-src 'self' https://*.supabase.co; upgrade-insecure-requests">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Neon Dominion - Neon-Tech Tower-Conquest · Bytewerk Studio</title>
-<meta name="description" content="Neon Dominion ist ein Premium-Neon-Tech Tower-Conquest-Strategiespiel von Bytewerk Studio fuer Windows 10/11 mit 30 Offline-Missionen, lokalen Saves, Achievements, Upgrade Lab und Offline-Installer.">
+<title>Neon Dominion — Tower-Conquest · Bytewerk Studio</title>
+<meta name="description" content="Neon Dominion ist ein Neon-Tech Tower-Conquest-Strategiespiel von Bytewerk Studio für Windows 10/11 mit 30 Offline-Missionen, lokalen Saves, Achievements, Upgrade Lab und Offline-Installer.">
 <link rel="canonical" href="https://bytewerkstudio.com/neon-dominion.html">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Bytewerk Studio">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Neon Dominion - Premium-Strategiespiel von Bytewerk Studio">
-<meta property="og:description" content="Erobere feindliche Kerne, leite Energie zwischen Tuerme, schalte Upgrades frei und spiele eine 30-Missionen-Kampagne offline auf Windows.">
+<meta property="og:title" content="Neon Dominion — Strategiespiel von Bytewerk Studio">
+<meta property="og:description" content="Erobere feindliche Kerne, leite Energie zwischen Türmen, schalte Upgrades frei und spiele 30 Missionen offline auf Windows.">
 <meta property="og:url" content="https://bytewerkstudio.com/neon-dominion.html">
 <meta property="og:image" content="https://bytewerkstudio.com/media/neon-dominion-gameplay.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="styles-v3.css">
-<link rel="stylesheet" href="styles-auth.css">
-<link rel="stylesheet" href="styles-claude.css">
-<link rel="stylesheet" href="styles-v5.css">
-  <link rel="stylesheet" href="styles-3d.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,168 +30,117 @@
   "name": "Neon Dominion",
   "url": "https://bytewerkstudio.com/neon-dominion.html",
   "image": "https://bytewerkstudio.com/media/neon-dominion-gameplay.jpg",
-  "description": "Premium-Neon-Tech Tower-Conquest-Strategiespiel von Bytewerk Studio fuer Windows 10/11 mit 30 handgebauten Offline-Missionen, lokalen Saves, Achievements, Overdrive, Missionswertung, Credits und Upgrade Lab.",
+  "description": "Neon-Tech Tower-Conquest-Strategiespiel von Bytewerk Studio für Windows 10/11 mit 30 Offline-Missionen, lokalen Saves, Achievements, Overdrive und Upgrade Lab.",
   "gamePlatform": ["Windows 10 x64", "Windows 11 x64"],
   "genre": ["Strategy", "Tower conquest"],
   "playMode": "SinglePlayer",
   "isAccessibleForFree": false,
   "softwareVersion": "1.01.1",
-  "offers": {
-    "@type": "Offer",
-    "price": "20.00",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/PreOrder",
-    "url": "https://bytewerkstudio.com/neon-dominion.html"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Bytewerk Studio",
-    "url": "https://bytewerkstudio.com/"
-  }
+  "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "EUR", "availability": "https://schema.org/PreOrder", "url": "https://bytewerkstudio.com/neon-dominion.html" },
+  "publisher": { "@type": "Organization", "name": "Bytewerk Studio", "url": "https://bytewerkstudio.com/" }
 }
 </script>
 </head>
 <body>
 
+<a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt springen</a>
 <div data-include="header"></div>
 
-<section class="wrap pd" data-screen-label="Neon Dominion">
-  <div class="pd-media reveal">
-    <div class="pd-hero pd-screenshot"><img class="pd-screenshot-img" src="media/neon-dominion-gameplay.jpg" alt="Neon Dominion Gameplay mit Neon-Tech-Karte, Energie-Towern und Missions-HUD"></div>
-    <div class="pd-thumbs">
-      <div class="pd-thumb app-mark-panel"><img src="media/neon-dominion-icon.svg" alt="Neon Dominion Logo"></div>
-      <div class="pd-thumb pd-screenshot"><img class="pd-screenshot-img" src="media/neon-dominion-gameplay.jpg" alt="Neon Dominion Gameplay"></div>
-      <div class="pd-thumb"></div>
-      <div class="pd-thumb"></div>
-    </div>
-  </div>
+<main id="main">
 
-  <div class="pd-info reveal" data-d="1">
-    <div class="crumb" style="margin-bottom:18px"><a href="shop.html" data-en="Shop">Shop</a> <span>/</span> <span data-en="Game">Spiel</span> <span>/</span> Neon Dominion</div>
-    <span class="cat">Windows · Premium · Neon-Tech · Tower Conquest</span>
-    <h1>Neon Dominion</h1>
-    <div class="pd-price">
-      <span class="amount">20,00&nbsp;€</span>
-      <span class="note">Windows 10/11 · Offline-Spiel</span>
-    </div>
-    <p class="pd-desc" data-en="Neon Dominion is a premium 2D tower-conquest strategy game by Bytewerk Studio. Capture hostile cores, route energy through relays, unlock upgrades and play a 30-mission offline Windows campaign without login, DRM or in-app purchases.">
-      Neon Dominion ist ein Premium-2D-Tower-Conquest-Strategiespiel von Bytewerk Studio. Du eroberst feindliche Kerne, leitest Energie ueber Relays, schaltest Upgrades frei und spielst eine 30-Missionen-Kampagne offline auf Windows, ohne Login, DRM oder In-App-Kaeufe.
-    </p>
-
-    <div class="pd-buy">
-      <a class="btn btn-primary btn-lg" href="mailto:Haqmalh@icloud.com?subject=Neon%20Dominion%20Lizenz%20anfragen"><span data-en="Request license">Lizenz anfragen</span> <span class="arr">→</span></a>
-      <a class="btn btn-ghost btn-lg" href="https://github.com/bytewerkstudio/neon-dominion" target="_blank" rel="noopener" data-en="Open GitHub project">GitHub-Projekt oeffnen</a>
+<section class="wrap pd-wrap">
+  <div class="pd-grid">
+    <div class="pd-visual reveal">
+      <div class="pd-stage pd-stage--photo">
+        <img src="media/neon-dominion-gameplay.jpg" alt="Neon Dominion Gameplay mit Energie-Türmen und Missions-HUD">
+      </div>
+      <p class="pd-caption">Neon Dominion v1.01.1 · Windows 10/11 x64</p>
     </div>
 
-    <div class="pd-features" id="details">
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Premium-Neon-Tech Tower-Conquest-Strategiespiel</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>30 handgebaute Kampagnenmissionen in Version 1.01.1</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Lokale Speicherstaende, Achievements und Kampagnenstatistiken</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Upgrade Lab mit Credits und fuenf gameplay-wirksamen Upgrade-Zweigen</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Overdrive, Missionswertung, Tutorial-Hinweise und taktische Neon-Karten</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Offline-Windows-Installer, kein Account, kein DRM, keine In-App-Kaeufe</span></div>
-    </div>
-
-    <div class="pd-list" style="margin-top:30px">
-      <div class="row"><span class="key" data-en="Platform">Plattform</span><span class="val">Windows 10/11 x64</span></div>
-      <div class="row"><span class="key">Kategorie</span><span class="val">Spiel · Strategie · Tower Conquest · Neon-Tech</span></div>
-      <div class="row"><span class="key">Version</span><span class="val">1.01.1</span></div>
-      <div class="row"><span class="key">Preis</span><span class="val">20,00 €</span></div>
-      <div class="row"><span class="key">Kampagne</span><span class="val">30 Offline-Missionen</span></div>
-      <div class="row"><span class="key">Release</span><span class="val">Offline-Installer, kein Login, kein DRM, keine In-App-Kaeufe</span></div>
-      <div class="row"><span class="key">Technik</span><span class="val">Phaser, TypeScript, Vite, React, Electron</span></div>
-      <div class="row"><span class="key">System</span><span class="val">Dual-Core 2.4 GHz, 4 GB RAM, WebGL-Grafik, 500 MB Speicher</span></div>
-      <div class="row"><span class="key">Quellprojekt</span><span class="val"><a href="https://github.com/bytewerkstudio/neon-dominion" target="_blank" rel="noopener">GitHub Repository</a></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec-pad" id="kampagne" style="padding-top:0" data-screen-label="Neon Dominion Kampagne">
-  <div class="wrap">
-    <div class="cta-band reveal">
-      <span class="eyebrow" style="color:var(--accent-300);position:relative" data-en="Neon-Tech Campaign">Neon-Tech Kampagne</span>
-      <h2 class="h2" style="position:relative" data-en="Capture the grid mission by mission.">Erobere das Netz Mission fuer Mission.</h2>
-      <p class="lead" style="max-width:58ch" data-en="Route energy, flip enemy networks, trigger Overdrive and strengthen your campaign through the Upgrade Lab. Neon Dominion is built for focused offline strategy sessions on Windows.">
-        Leite Energie, uebernimm gegnerische Netzwerke, aktiviere Overdrive und staerke deine Kampagne im Upgrade Lab. Neon Dominion ist fuer fokussierte Offline-Strategiesessions auf Windows gebaut.
+    <div class="pd-info reveal">
+      <div class="crumb"><a href="shop.html">Shop</a> <span class="sep">/</span> <span data-en="Game">Spiel</span> <span class="sep">/</span> <span>Neon Dominion</span></div>
+      <span class="cat">Windows · Neon-Tech · Tower Conquest</span>
+      <h1>Neon Dominion</h1>
+      <div class="pd-price">
+        <span class="amount">20,00 €</span>
+        <span class="note" data-en="Windows 10/11 · Offline game">Windows 10/11 · Offline-Spiel</span>
+      </div>
+      <p class="pd-desc" data-en="Neon Dominion is a 2D tower-conquest strategy game by Bytewerk Studio. Capture hostile cores, route energy through relays, unlock upgrades and play a 30-mission offline Windows campaign without login, DRM or in-app purchases.">
+        Neon Dominion ist ein 2D-Tower-Conquest-Strategiespiel von Bytewerk Studio. Du eroberst feindliche Kerne, leitest Energie über Relays, schaltest Upgrades frei und spielst eine 30-Missionen-Kampagne offline auf Windows — ohne Login, DRM oder In-App-Käufe.
       </p>
-      <a class="btn btn-primary btn-lg" href="mailto:Haqmalh@icloud.com?subject=Neon%20Dominion%20Kaufanfrage"><span data-en="Ask for purchase">Kauf anfragen</span> <span class="arr">→</span></a>
+
+      <div class="pd-actions">
+        <a class="btn btn-primary btn-lg" data-toast-trigger href="mailto:Haqmalh@icloud.com?subject=Neon%20Dominion%20Lizenz%20anfragen"><span data-en="Request license">Lizenz anfragen</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/bytewerkstudio/neon-dominion" target="_blank" rel="noopener" data-en="Project page">Projektseite</a>
+      </div>
+
+      <ul class="pd-features" id="details">
+        <li>30 handgebaute Kampagnenmissionen in Version 1.01.1</li>
+        <li>Lokale Speicherstände, Achievements und Kampagnenstatistiken</li>
+        <li>Upgrade Lab mit Credits und fünf gameplay-wirksamen Upgrade-Zweigen</li>
+        <li>Overdrive, Missionswertung, Tutorial-Hinweise und taktische Karten</li>
+        <li>Offline-Windows-Installer — kein Account, kein DRM, keine In-App-Käufe</li>
+      </ul>
+
+      <dl class="spec-list">
+        <div class="spec-row"><dt data-en="Platform">Plattform</dt><dd>Windows 10/11 x64</dd></div>
+        <div class="spec-row"><dt data-en="Price">Preis</dt><dd>20,00 €</dd></div>
+        <div class="spec-row"><dt>Kampagne</dt><dd>30 Offline-Missionen · v1.01.1</dd></div>
+        <div class="spec-row"><dt>Technik</dt><dd>Phaser, TypeScript, Vite, React, Electron</dd></div>
+        <div class="spec-row"><dt>System</dt><dd>Dual-Core 2.4 GHz, 4 GB RAM, WebGL, 500 MB Speicher</dd></div>
+        <div class="spec-row"><dt>Quellprojekt</dt><dd><a href="https://github.com/bytewerkstudio/neon-dominion" target="_blank" rel="noopener">Repository ansehen</a></dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="sec-pad" style="padding-top:0" data-screen-label="Mehr Spiele">
+<section class="sec sec-subtle">
   <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:34px">
-      <span class="eyebrow" data-en="More games and apps">Weitere Spiele und Apps</span>
-      <h2 class="h2" data-en="More releases from Bytewerk Studio.">Weitere Releases von Bytewerk Studio.</h2>
+    <div class="sec-head-row reveal">
+      <div class="sec-head">
+        <span class="eyebrow" data-en="More games">Weitere Spiele</span>
+        <h2 class="h2" data-en="More releases from Bytewerk Studio.">Weitere Releases von Bytewerk Studio.</h2>
+      </div>
+      <a class="btn btn-ghost" href="shop.html"><span data-en="All products">Alle Produkte</span> <span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <div class="shop-page-grid reveal" data-d="1">
-      <a class="prod" href="burgenwerk.html">
-        <div class="ph app-mark-panel"><span class="badge">Neu</span><img class="app-logo-mark" src="media/burgenwerk-logo.png" alt="BURGENWERK Logo"></div>
-        <div class="body">
-          <span class="cat">Web · Browser · Strategie</span>
+    <div class="shop-grid reveal">
+      <a class="prod-card" href="burgenwerk.html">
+        <div class="prod-stage"><span class="prod-badge">Browser</span><img src="media/burgenwerk-logo.png" alt="BURGENWERK Logo" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Web · Strategie</span>
           <h3>BURGENWERK</h3>
-          <p data-en="Full HTML strategy game: build your castle, defend it against waves and conquer foreign fortresses - runs directly in the browser.">Vollwertiges HTML-Strategiespiel: Baue deine Burg, verteidige sie gegen Wellen und erobere fremde Festungen - laeuft direkt im Browser.</p>
-          <div class="foot"><span class="price" data-en="Free">Kostenlos</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+          <p>HTML-Strategiespiel: Burg bauen, gegen Wellen verteidigen und Festungen erobern.</p>
+          <div class="prod-foot"><span class="prod-price" data-en="Free">Kostenlos</span><span class="prod-go" aria-hidden="true">→</span></div>
         </div>
       </a>
-      <a class="prod" href="mastil.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/mastil-logo.jpg" alt="MASTIL Logo"></div>
-        <div class="body">
-          <span class="cat">Web · Windows · Strategie</span>
+      <a class="prod-card" href="mastil.html">
+        <div class="prod-stage"><img src="media/mastil-logo.jpg" alt="MASTIL Logo" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Web · Windows</span>
           <h3>MASTIL</h3>
-          <p>Mittelalterliches Strategie- und Tower-Defense-Spiel fuer Web und Windows, mit Offline-KI, Wellenfortschritt und Reichsauswahl.</p>
-          <div class="foot"><span class="price">Demo frei</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+          <p>Mittelalter-Strategie und Tower Defense mit Offline-KI, Wellenfortschritt und Reichsauswahl.</p>
+          <div class="prod-foot"><span class="prod-price" data-en="Demo free">Demo frei</span><span class="prod-go" aria-hidden="true">→</span></div>
         </div>
       </a>
-      <a class="prod" href="keyforge-vault.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/keyforge-vault-icon.svg" alt="KeyForge Vault Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · Security · PayPal</span>
+      <a class="prod-card" href="keyforge-vault.html">
+        <div class="prod-stage"><img src="media/keyforge-vault-icon.svg" alt="KeyForge Vault Logo" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Windows · Security</span>
           <h3>KeyForge Vault</h3>
-          <p>Premium-Offline-Passwortgenerator und verschluesselter Vault mit AES-256-GCM, Auto-Lock und Clipboard-Clearing.</p>
-          <div class="foot"><span class="price">12,99 €</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
-        </div>
-      </a>
-      <a class="prod" href="lumaweek-planner.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/lumaweek-icon.svg" alt="LumaWeek Planner Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · Planung · PayPal</span>
-          <h3>LumaWeek Planner</h3>
-          <p>Minimaler Wochen- und Jahresplaner fuer Schule, Uni und Arbeit mit Aufgaben, Notizen, PDF-Export und lokalen Backups.</p>
-          <div class="foot"><span class="price">5,99 €</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+          <p>Verschlüsselter Offline-Passwort-Vault mit AES-256-GCM, Sicherheits-Audit und Auto-Lock.</p>
+          <div class="prod-foot"><span class="prod-price">12,99 €</span><span class="prod-go" aria-hidden="true">→</span></div>
         </div>
       </a>
     </div>
   </div>
 </section>
+
+</main>
 
 <div data-include="footer"></div>
-
-<div class="toast" id="toast" data-en="Your request email is opening."><span>Deine Anfrage-Mail wird geoeffnet.</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite" data-en="Your request email is opening.">Deine Anfrage-Mail wird geöffnet.</div>
 
 <script src="components.js"></script>
-<script src="auth-config.js"></script>
-<script src="auth.js"></script>
 <script src="main.js"></script>
-<script src="ui-v3.js"></script>
-<script src="ui-v4.js"></script>
-<script src="ui-v5.js"></script>
-<script src="background.js"></script>
-  <script src="scene3d.js"></script>
-<script>
-(function () {
-  const links = document.querySelectorAll('a[href^="mailto:"]');
-  const toast = document.getElementById('toast');
-  let timer;
-  if (links.length && toast) {
-    links.forEach(link => link.addEventListener('click', () => {
-      toast.classList.add('show');
-      clearTimeout(timer);
-      timer = setTimeout(() => toast.classList.remove('show'), 2600);
-    }));
-  }
-})();
-</script>
 </body>
 </html>

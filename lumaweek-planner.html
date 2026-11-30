@@ -2,31 +2,27 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('js');var L=localStorage.getItem('bw-lang');if(L)document.documentElement.lang=L;</script>
+<script>document.documentElement.classList.add('js');try{var L=localStorage.getItem('bw-lang');if(L==='de'||L==='en')document.documentElement.lang=L;}catch(_){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf9f5">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; connect-src 'self' https://*.supabase.co; upgrade-insecure-requests">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>LumaWeek Planner - Wochen- und Jahresplaner · Bytewerk Studio</title>
-<meta name="description" content="LumaWeek Planner ist ein hochwertiger Wochen- und Jahresplaner fuer Schule, Uni und Arbeit. Aufgaben, Notizen, Design Studio, PDF-Export, Drucken und lokale Backups. Preis: 5,99 €.">
+<title>LumaWeek Planner — Wochen- und Jahresplaner · Bytewerk Studio</title>
+<meta name="description" content="LumaWeek Planner ist ein minimalistischer Wochen- und Jahresplaner für Schule, Uni und Arbeit. Aufgaben, Notizen, PDF-Export, Drucken und lokale Backups. Preis: 5,99 €.">
 <link rel="canonical" href="https://bytewerkstudio.com/lumaweek-planner.html">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Bytewerk Studio">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="LumaWeek Planner - Windows-Planer fuer 5,99 €">
-<meta property="og:description" content="Minimaler akademischer Wochen- und Jahresplaner fuer Schule, Uni und Arbeit mit Aufgaben, Notizen, PDF-Export, Drucken und lokalen Backups.">
+<meta property="og:title" content="LumaWeek Planner — Windows-Planer für 5,99 €">
+<meta property="og:description" content="Minimaler Wochen- und Jahresplaner für Schule, Uni und Arbeit mit Aufgaben, Notizen, PDF-Export, Drucken und lokalen Backups.">
 <meta property="og:url" content="https://bytewerkstudio.com/lumaweek-planner.html">
 <meta property="og:image" content="https://bytewerkstudio.com/media/lumaweek-icon.svg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="styles-v3.css">
-<link rel="stylesheet" href="styles-auth.css">
-<link rel="stylesheet" href="styles-claude.css">
-<link rel="stylesheet" href="styles-v5.css">
-  <link rel="stylesheet" href="styles-3d.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,172 +33,112 @@
   "operatingSystem": "Windows",
   "applicationCategory": "ProductivityApplication",
   "softwareVersion": "1.0.0",
-  "description": "Minimaler akademischer Wochen- und Jahresplaner fuer Schule, Uni und Arbeit mit Wochenplan, Jahresplan, Aufgaben, Notizen, Design-Einstellungen, PDF-Export, Drucken und lokalen Backups.",
-  "author": {
-    "@type": "Organization",
-    "name": "Bytewerk Studio",
-    "url": "https://bytewerkstudio.com/"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "5.99",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-    "url": "https://bytewerkstudio.com/lumaweek-planner.html"
-  }
+  "description": "Minimaler akademischer Wochen- und Jahresplaner für Schule, Uni und Arbeit mit Wochenplan, Jahresplan, Aufgaben, Notizen, PDF-Export, Drucken und lokalen Backups.",
+  "author": { "@type": "Organization", "name": "Bytewerk Studio", "url": "https://bytewerkstudio.com/" },
+  "offers": { "@type": "Offer", "price": "5.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://bytewerkstudio.com/lumaweek-planner.html" }
 }
 </script>
 </head>
 <body>
 
+<a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt springen</a>
 <div data-include="header"></div>
 
-<section class="wrap pd" data-screen-label="LumaWeek Planner">
-  <div class="pd-media reveal">
-    <div class="pd-hero app-mark-panel"><img class="app-logo-mark wide-logo-mark" src="media/lumaweek-logo.svg" alt="LumaWeek Planner Logo"></div>
-    <div class="pd-thumbs">
-      <div class="pd-thumb app-mark-panel"><img src="media/lumaweek-icon.svg" alt="LumaWeek Planner Icon"></div>
-      <div class="pd-thumb"></div>
-      <div class="pd-thumb"></div>
-      <div class="pd-thumb"></div>
-    </div>
-  </div>
+<main id="main">
 
-  <div class="pd-info reveal" data-d="1">
-    <div class="crumb" style="margin-bottom:18px"><a href="shop.html" data-en="Shop">Shop</a> <span>/</span> <span data-en="App">App</span> <span>/</span> LumaWeek Planner</div>
-    <span class="cat">Windows · Planung · Schule · Uni · PayPal</span>
-    <h1>LumaWeek Planner</h1>
-    <div class="pd-price">
-      <span class="amount">5,99 €</span>
-      <span class="note">PayPal akzeptiert</span>
-    </div>
-    <p class="pd-desc" data-en="LumaWeek Planner is a minimal academic desktop planner by Bytewerk Studio for school, university and work. It combines weekly timetable, yearly planning, tasks, notes, PDF export, printing and local backups in one Windows app.">
-      LumaWeek Planner ist ein hochwertiger Wochen- und Jahresplaner von Bytewerk Studio fuer Schule, Uni und Arbeit. Die App verbindet Wochenplan, Jahresueberblick, Aufgaben, Notizen, PDF-Export, Drucken und lokale Backups in einer hellen Windows-Desktop-App.
-    </p>
-
-    <div class="pd-buy">
-      <a class="btn btn-primary btn-lg" id="buy-btn" href="mailto:Haqmalh@icloud.com?subject=LumaWeek%20Planner%20kaufen&body=Hallo%20Bytewerk%20Studio%2C%0A%0Aich%20moechte%20LumaWeek%20Planner%20fuer%205%2C99%20%E2%82%AC%20kaufen%20und%20per%20PayPal%20bezahlen.%0A%0ABitte%20sendet%20mir%20die%20PayPal-Zahlungsdaten%20und%20den%20Download.%0A%0AViele%20Gruesse"><span data-en="Buy with PayPal">Per PayPal kaufen</span> <span class="arr">→</span></a>
-      <a class="btn btn-ghost btn-lg" href="https://github.com/bytewerkstudio/LumaWeek-Planner" target="_blank" rel="noopener" data-en="Open GitHub project">GitHub-Projekt oeffnen</a>
+<section class="wrap pd-wrap">
+  <div class="pd-grid">
+    <div class="pd-visual reveal">
+      <div class="pd-stage">
+        <img src="media/lumaweek-logo.svg" alt="LumaWeek Planner Logo">
+      </div>
     </div>
 
-    <div class="pd-features" id="details">
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Wochenplan fuer Unterricht, Vorlesungen, Schichten, Lernbloecke und Arbeit</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Jahresplan fuer Pruefungen, Deadlines, Ferien, Feiertage und Projekte</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Aufgaben mit Status, Prioritaet, Faelligkeit und Kategorien</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Notizen fuer Kurse, Meetings, Projekte und eigene Informationen</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Design Studio mit Farben, Layout-Dichte und Druckeinstellungen</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>PDF-Export, Drucken, A4-Layouts und lokale JSON-Backups</span></div>
-    </div>
-
-    <div class="pd-list" style="margin-top:30px">
-      <div class="row"><span class="key" data-en="Platform">Plattform</span><span class="val">Windows</span></div>
-      <div class="row"><span class="key">Kategorie</span><span class="val">Premium · Wochenplan · Jahresplan · Produktivitaet</span></div>
-      <div class="row"><span class="key" data-en="Price">Preis</span><span class="val">5,99 €</span></div>
-      <div class="row"><span class="key">Zahlung</span><span class="val">PayPal akzeptiert</span></div>
-      <div class="row"><span class="key">Kauf</span><span class="val"><a href="mailto:Haqmalh@icloud.com?subject=LumaWeek%20Planner%20kaufen&body=Hallo%20Bytewerk%20Studio%2C%0A%0Aich%20moechte%20LumaWeek%20Planner%20fuer%205%2C99%20%E2%82%AC%20kaufen%20und%20per%20PayPal%20bezahlen.%0A%0ABitte%20sendet%20mir%20die%20PayPal-Zahlungsdaten%20und%20den%20Download.%0A%0AViele%20Gruesse">Kaufanfrage per E-Mail senden</a></span></div>
-      <div class="row"><span class="key">Download</span><span class="val">Nach Kauf: LumaWeekPlanner-Setup-1.0.0.exe</span></div>
-      <div class="row"><span class="key">Speicherung</span><span class="val">Lokal, JSON-Import/Export und Backups</span></div>
-      <div class="row"><span class="key">Technik</span><span class="val">Electron, React, TypeScript, Vite</span></div>
-      <div class="row"><span class="key">Quellprojekt</span><span class="val"><a href="https://github.com/bytewerkstudio/LumaWeek-Planner" target="_blank" rel="noopener">GitHub Repository</a></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec-pad" id="kaufen" style="padding-top:0" data-screen-label="LumaWeek kaufen">
-  <div class="wrap">
-    <div class="cta-band reveal">
-      <span class="eyebrow" style="color:var(--accent-300);position:relative" data-en="PayPal accepted">PayPal akzeptiert</span>
-      <h2 class="h2" style="position:relative" data-en="Buy LumaWeek Planner for 5.99 €.">LumaWeek Planner fuer 5,99 € kaufen.</h2>
-      <p class="lead" style="max-width:54ch" data-en="Send a purchase request. Bytewerk Studio will reply with PayPal payment details and the download after purchase.">
-        Sende eine Kaufanfrage. Bytewerk Studio antwortet mit den PayPal-Zahlungsdaten und stellt nach dem Kauf den Download bereit.
+    <div class="pd-info reveal">
+      <div class="crumb"><a href="shop.html">Shop</a> <span class="sep">/</span> <span data-en="App">App</span> <span class="sep">/</span> <span>LumaWeek Planner</span></div>
+      <span class="cat">Windows · Planung · Schule · Uni · PayPal</span>
+      <h1>LumaWeek Planner</h1>
+      <div class="pd-price">
+        <span class="amount">5,99 €</span>
+        <span class="note" data-en="One-time · PayPal accepted">Einmalig · PayPal akzeptiert</span>
+      </div>
+      <p class="pd-desc" data-en="LumaWeek Planner is a minimal academic desktop planner by Bytewerk Studio for school, university and work. It combines weekly timetable, yearly planning, tasks, notes, PDF export, printing and local backups in one Windows app.">
+        LumaWeek Planner ist ein minimalistischer Wochen- und Jahresplaner von Bytewerk Studio für Schule, Uni und Arbeit. Die App verbindet Wochenplan, Jahresüberblick, Aufgaben, Notizen, PDF-Export, Drucken und lokale Backups in einer hellen Windows-Desktop-App.
       </p>
-      <a class="btn btn-primary btn-lg" href="mailto:Haqmalh@icloud.com?subject=LumaWeek%20Planner%20kaufen&body=Hallo%20Bytewerk%20Studio%2C%0A%0Aich%20moechte%20LumaWeek%20Planner%20fuer%205%2C99%20%E2%82%AC%20kaufen%20und%20per%20PayPal%20bezahlen.%0A%0ABitte%20sendet%20mir%20die%20PayPal-Zahlungsdaten%20und%20den%20Download.%0A%0AViele%20Gruesse"><span data-en="Send purchase request">Kaufanfrage senden</span> <span class="arr">→</span></a>
+
+      <div class="pd-actions">
+        <a class="btn btn-primary btn-lg" data-toast-trigger href="mailto:Haqmalh@icloud.com?subject=LumaWeek%20Planner%20kaufen&body=Hallo%20Bytewerk%20Studio%2C%0A%0Aich%20moechte%20LumaWeek%20Planner%20fuer%205%2C99%20%E2%82%AC%20kaufen%20und%20per%20PayPal%20bezahlen.%0A%0ABitte%20sendet%20mir%20die%20PayPal-Zahlungsdaten%20und%20den%20Download.%0A%0AViele%20Gruesse"><span data-en="Buy via PayPal">Per PayPal kaufen</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/bytewerkstudio/LumaWeek-Planner" target="_blank" rel="noopener" data-en="Project page">Projektseite</a>
+      </div>
+
+      <ul class="pd-features" id="details">
+        <li>Wochenplan für Unterricht, Vorlesungen, Schichten, Lernblöcke und Arbeit</li>
+        <li>Jahresplan für Prüfungen, Deadlines, Ferien, Feiertage und Projekte</li>
+        <li>Aufgaben mit Status, Priorität, Fälligkeit und Kategorien</li>
+        <li>Notizen für Kurse, Meetings, Projekte und eigene Informationen</li>
+        <li>Design Studio mit Farben, Layout-Dichte und Druckeinstellungen</li>
+        <li>PDF-Export, Drucken, A4-Layouts und lokale JSON-Backups</li>
+      </ul>
+
+      <dl class="spec-list">
+        <div class="spec-row"><dt data-en="Platform">Plattform</dt><dd>Windows</dd></div>
+        <div class="spec-row"><dt data-en="Price">Preis</dt><dd>5,99 € (Einmalzahlung, PayPal)</dd></div>
+        <div class="spec-row"><dt>Download</dt><dd>Nach Kauf: LumaWeekPlanner-Setup-1.0.0.exe</dd></div>
+        <div class="spec-row"><dt>Speicherung</dt><dd>Lokal, JSON-Import/Export und Backups</dd></div>
+        <div class="spec-row"><dt>Technik</dt><dd>Electron, React, TypeScript, Vite</dd></div>
+        <div class="spec-row"><dt>Quellprojekt</dt><dd><a href="https://github.com/bytewerkstudio/LumaWeek-Planner" target="_blank" rel="noopener">Repository ansehen</a></dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="sec-pad" style="padding-top:0" data-screen-label="Mehr">
+<section class="sec sec-subtle">
   <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:34px">
-      <span class="eyebrow" data-en="More apps">Weitere Apps</span>
-      <h2 class="h2" data-en="More Windows software from Bytewerk Studio.">Weitere Windows-Software von Bytewerk Studio.</h2>
+    <div class="sec-head-row reveal">
+      <div class="sec-head">
+        <span class="eyebrow" data-en="More apps">Weitere Apps</span>
+        <h2 class="h2" data-en="More Windows software.">Weitere Windows-Software.</h2>
+      </div>
+      <a class="btn btn-ghost" href="shop.html"><span data-en="All products">Alle Produkte</span> <span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <div class="shop-page-grid reveal" data-d="1">
-      <a class="prod" href="produkt.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/lernreich-logo.png" alt="Lernreich Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · Lernen · Produktivitaet</span>
-          <h3>Lernreich</h3>
-          <p>Eine fokussierte Lern-App mit Fokus-Sanduhr, XP, Streaks, Heatmap, Journal und Wiederholungsplanung.</p>
-          <div class="foot"><span class="price">Kostenlos</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+    <div class="shop-grid reveal">
+      <a class="prod-card" href="lernreich-pro.html">
+        <div class="prod-stage"><span class="prod-badge">Pro</span><img src="media/lernreich-pro-icon.svg" alt="Lernreich Pro Logo" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Windows · Fokus</span>
+          <h3>Lernreich Pro</h3>
+          <p>Offline-Fokussoftware mit SQLite-Speicher, XP, Streaks, Lernstadt, Journal und lokalen Exporten.</p>
+          <div class="prod-foot"><span class="prod-price">9,99 €</span><span class="prod-go" aria-hidden="true">→</span></div>
         </div>
       </a>
-      <a class="prod" href="pruefungs-countdown.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/pruefungs-countdown-logo.png" alt="Pruefungs-Countdown Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · Pruefung · Planung</span>
-          <h3>Pruefungs-Countdown</h3>
-          <p>Eine kostenlose Windows-App fuer Pruefungscountdowns, Lernziele, Fokus-Timer, XP, Streaks, Heatmap und lokale Exporte.</p>
-          <div class="foot"><span class="price">Kostenlos</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
-        </div>
-      </a>
-      <a class="prod" href="keyforge-vault.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/keyforge-vault-icon.svg" alt="KeyForge Vault Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · Security · PayPal</span>
+      <a class="prod-card" href="keyforge-vault.html">
+        <div class="prod-stage"><img src="media/keyforge-vault-icon.svg" alt="KeyForge Vault Logo" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Windows · Security</span>
           <h3>KeyForge Vault</h3>
-          <p>Premium-Offline-Passwortgenerator und verschluesselter Vault mit AES-256-GCM, Audit, Auto-Lock und Clipboard-Clearing.</p>
-          <div class="foot"><span class="price">12,99 €</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+          <p>Verschlüsselter Offline-Passwort-Vault mit AES-256-GCM, Sicherheits-Audit und Auto-Lock.</p>
+          <div class="prod-foot"><span class="prod-price">12,99 €</span><span class="prod-go" aria-hidden="true">→</span></div>
         </div>
       </a>
-      <a class="prod" href="updatepilot.html">
-        <div class="ph app-mark-panel"><span class="badge">Neu</span><img class="app-logo-mark" src="media/updatepilot-icon.svg" alt="UpdatePilot Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · Updates · Lebenslange Lizenz</span>
+      <a class="prod-card" href="updatepilot.html">
+        <div class="prod-stage"><img src="media/updatepilot-icon.svg" alt="UpdatePilot Logo" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Windows · Updates</span>
           <h3>UpdatePilot</h3>
-          <p>Minimaler Windows-Update-Manager mit winget-Scan, freigegebenen Updates, Blocklisten, Technikerprofilen und PDF/CSV-Reports.</p>
-          <div class="foot"><span class="price">12,99 €</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
-        </div>
-      </a>
-      <a class="prod" href="bytewerk-pdf-text-pro.html">
-        <div class="ph app-mark-panel"><span class="badge">Neu</span><img class="app-logo-mark" src="media/bytewerk-pdf-text-pro-icon.svg" alt="Bytewerk PDF Text Pro Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · PDF/OCR · Lifetime-Lizenz</span>
-          <h3>Bytewerk PDF Text Pro</h3>
-          <p>PDFs in sauberen Text umwandeln, mit OCR fuer Scans, 5 Gratis-PDFs pro Tag und Lifetime-Lizenz.</p>
-          <div class="foot"><span class="price">59,00 €</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+          <p>Windows-Update-Manager mit winget-Scan, Blocklisten, Technikerprofilen und PDF/CSV-Reports.</p>
+          <div class="prod-foot"><span class="prod-price">12,99 €</span><span class="prod-go" aria-hidden="true">→</span></div>
         </div>
       </a>
     </div>
   </div>
 </section>
+
+</main>
 
 <div data-include="footer"></div>
-
-<div class="toast" id="toast" data-en="Opening purchase request."><span>Kaufanfrage wird geoeffnet.</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite" data-en="Opening purchase request.">Kaufanfrage wird geöffnet.</div>
 
 <script src="components.js"></script>
-<script src="auth-config.js"></script>
-<script src="auth.js"></script>
 <script src="main.js"></script>
-<script src="ui-v3.js"></script>
-<script src="ui-v4.js"></script>
-<script src="ui-v5.js"></script>
-<script src="background.js"></script>
-  <script src="scene3d.js"></script>
-<script>
-(function () {
-  const btn = document.getElementById('buy-btn');
-  const toast = document.getElementById('toast');
-  let timer;
-  if (btn && toast) {
-    btn.addEventListener('click', () => {
-      toast.classList.add('show');
-      clearTimeout(timer);
-      timer = setTimeout(() => toast.classList.remove('show'), 2600);
-    });
-  }
-})();
-</script>
 </body>
 </html>

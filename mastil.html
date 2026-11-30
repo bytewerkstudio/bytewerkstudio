@@ -2,31 +2,27 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('js');var L=localStorage.getItem('bw-lang');if(L)document.documentElement.lang=L;</script>
+<script>document.documentElement.classList.add('js');try{var L=localStorage.getItem('bw-lang');if(L==='de'||L==='en')document.documentElement.lang=L;}catch(_){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf9f5">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; connect-src 'self' https://*.supabase.co; upgrade-insecure-requests">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>MASTIL - Mittelalter-Strategie & Tower Defense · Bytewerk Studio</title>
-<meta name="description" content="MASTIL ist ein Mittelalter-Strategie- und Tower-Defense-Spiel von Bytewerk Studio fuer Web und Windows. Offline-KI, Wellenfortschritt, Reichsauswahl, Demo bis Welle 5 und Lizenzmodell.">
+<title>MASTIL — Mittelalter-Strategie &amp; Tower Defense · Bytewerk Studio</title>
+<meta name="description" content="MASTIL ist ein Mittelalter-Strategie- und Tower-Defense-Spiel von Bytewerk Studio für Web und Windows. Offline-KI, Wellenfortschritt, Reichsauswahl und freie Web-Demo bis Welle 5.">
 <link rel="canonical" href="https://bytewerkstudio.com/mastil.html">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Bytewerk Studio">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="MASTIL - Mittelalter-Strategie von Bytewerk Studio">
-<meta property="og:description" content="Spiele MASTIL direkt im Browser: Offline gegen KI, Wellenfortschritt, Reichsauswahl und geplantes Online-1v1. Demo bis Welle 5 frei.">
+<meta property="og:title" content="MASTIL — Mittelalter-Strategie von Bytewerk Studio">
+<meta property="og:description" content="Spiele MASTIL direkt im Browser: Offline gegen KI, Wellenfortschritt, Reichsauswahl und Demo bis Welle 5 frei.">
 <meta property="og:url" content="https://bytewerkstudio.com/mastil.html">
 <meta property="og:image" content="https://bytewerkstudio.com/media/mastil-start-bg.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="styles-v3.css">
-<link rel="stylesheet" href="styles-auth.css">
-<link rel="stylesheet" href="styles-claude.css">
-<link rel="stylesheet" href="styles-v5.css">
-  <link rel="stylesheet" href="styles-3d.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,178 +30,118 @@
   "name": "MASTIL",
   "url": "https://bytewerkstudio.com/mastil.html",
   "image": "https://bytewerkstudio.com/media/mastil-start-bg.jpg",
-  "description": "Mittelalter-Strategie- und Tower-Defense-Spiel von Bytewerk Studio fuer Web und Windows mit Offline-KI, Wellenfortschritt, Reichsauswahl, Demo-Gate und geplantem Online-1v1.",
+  "description": "Mittelalter-Strategie- und Tower-Defense-Spiel von Bytewerk Studio für Web und Windows mit Offline-KI, Wellenfortschritt, Reichsauswahl und Demo bis Welle 5.",
   "gamePlatform": ["Web browser", "Windows"],
   "genre": ["Strategy", "Tower defense"],
   "playMode": ["SinglePlayer", "MultiPlayer"],
   "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "name": "Web-Demo (Wellen 1-5)",
-    "price": "0",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-    "url": "https://bytewerkstudio.com/mastil.html"
-  },
   "softwareVersion": "3.0.0",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Bytewerk Studio",
-    "url": "https://bytewerkstudio.com/"
-  }
+  "offers": { "@type": "Offer", "name": "Web-Demo (Wellen 1–5)", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://bytewerkstudio.com/mastil.html" },
+  "publisher": { "@type": "Organization", "name": "Bytewerk Studio", "url": "https://bytewerkstudio.com/" }
 }
 </script>
 </head>
 <body>
 
+<a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt springen</a>
 <div data-include="header"></div>
 
-<section class="wrap pd" data-screen-label="MASTIL">
-  <div class="pd-media reveal">
-    <div class="pd-hero pd-screenshot"><img class="pd-screenshot-img" src="media/mastil-start-bg.jpg" alt="MASTIL Spielwelt mit mittelalterlicher Burg und Strategiekarte"></div>
-    <div class="pd-thumbs">
-      <div class="pd-thumb app-mark-panel"><img src="media/mastil-logo.jpg" alt="MASTIL Logo"></div>
-      <div class="pd-thumb pd-screenshot"><img class="pd-screenshot-img" src="media/mastil-start-bg.jpg" alt="MASTIL Startszene"></div>
-      <div class="pd-thumb"></div>
-      <div class="pd-thumb"></div>
-    </div>
-  </div>
+<main id="main">
 
-  <div class="pd-info reveal" data-d="1">
-    <div class="crumb" style="margin-bottom:18px"><a href="shop.html" data-en="Shop">Shop</a> <span>/</span> <span data-en="Game">Spiel</span> <span>/</span> MASTIL</div>
-    <span class="cat">Web · Windows · Strategie · Tower Defense</span>
-    <h1>MASTIL</h1>
-    <div class="pd-price">
-      <span class="amount">Demo frei</span>
-      <span class="note">Wellen 1-5 kostenlos</span>
-    </div>
-    <p class="pd-desc" data-en="MASTIL is a medieval strategy and tower-defense game by Bytewerk Studio for web and Windows. Play offline AI battles in the browser, progress through waves, choose realms and unlock the full version with a license.">
-      MASTIL ist ein Mittelalter-Strategie- und Tower-Defense-Spiel von Bytewerk Studio fuer Web und Windows. Du spielst offline gegen KI, kaempfst dich durch Wellen, waehlst dein Reich und kannst die Vollversion per Lizenz freischalten.
-    </p>
-
-    <div class="pd-buy">
-      <a class="btn btn-primary btn-lg" id="play-btn" href="https://mastil.online/" target="_blank" rel="noopener"><span data-en="Play web demo">Web-Demo spielen</span> <span class="arr">→</span></a>
-      <a class="btn btn-ghost btn-lg" href="https://github.com/bytewerkstudio/mastil.online" target="_blank" rel="noopener" data-en="Open GitHub project">GitHub-Projekt oeffnen</a>
+<section class="wrap pd-wrap">
+  <div class="pd-grid">
+    <div class="pd-visual reveal">
+      <div class="pd-stage pd-stage--photo">
+        <img src="media/mastil-start-bg.jpg" alt="MASTIL Spielwelt mit mittelalterlicher Burg und Strategiekarte">
+      </div>
+      <p class="pd-caption">MASTIL v3.0.0 · Web &amp; Windows</p>
     </div>
 
-    <div class="pd-features" id="details">
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Mittelalterliches Strategie- und Tower-Defense-Spiel</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Offline-Kaempfe gegen KI direkt im Browser spielbar</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Wellenfortschritt: Wellen 1-5 als freie Demo</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Reichsauswahl, moderne Menues und atmosphaerische Spielwelt</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Geplanter Online-1v1-Modus mit Socket.IO-Backend</span></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Windows-App mit Installer- und Lizenz-Support</span></div>
-    </div>
-
-    <div class="pd-list" style="margin-top:30px">
-      <div class="row"><span class="key" data-en="Platform">Plattform</span><span class="val">Web-Browser und Windows</span></div>
-      <div class="row"><span class="key">Kategorie</span><span class="val">Spiel · Strategie · Tower Defense · Mittelalter</span></div>
-      <div class="row"><span class="key">Version</span><span class="val">3.0.0</span></div>
-      <div class="row"><span class="key">Demo</span><span class="val">Wellen 1-5 kostenlos spielbar</span></div>
-      <div class="row"><span class="key">Vollversion</span><span class="val">Ab Welle 6 ist eine aktive Lizenz vorgesehen</span></div>
-      <div class="row"><span class="key">Web</span><span class="val"><a href="https://mastil.online/" target="_blank" rel="noopener">mastil.online spielen</a></span></div>
-      <div class="row"><span class="key">Windows</span><span class="val">Installer-Support: MASTIL-Setup-3.0.0</span></div>
-      <div class="row"><span class="key">Technik</span><span class="val">Electron, HTML Canvas, Express, Socket.IO, SQL.js, Inno Setup</span></div>
-      <div class="row"><span class="key">Quellprojekt</span><span class="val"><a href="https://github.com/bytewerkstudio/mastil.online" target="_blank" rel="noopener">GitHub Repository</a></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec-pad" id="spielen" style="padding-top:0" data-screen-label="MASTIL spielen">
-  <div class="wrap">
-    <div class="cta-band reveal">
-      <span class="eyebrow" style="color:var(--accent-300);position:relative" data-en="Now playable">Jetzt spielbar</span>
-      <h2 class="h2" style="position:relative" data-en="Play the MASTIL web demo.">MASTIL direkt im Browser spielen.</h2>
-      <p class="lead" style="max-width:58ch" data-en="The web version runs offline AI battles directly in the browser. Online 1v1, purchases and license activation are prepared for the public backend.">
-        Die Web-Version startet offline gegen KI direkt im Browser. Online-1v1, Kauf und Lizenzaktivierung sind fuer das oeffentliche Backend vorbereitet.
+    <div class="pd-info reveal">
+      <div class="crumb"><a href="shop.html">Shop</a> <span class="sep">/</span> <span data-en="Game">Spiel</span> <span class="sep">/</span> <span>MASTIL</span></div>
+      <span class="cat">Web · Windows · Strategie · Tower Defense</span>
+      <h1>MASTIL</h1>
+      <div class="pd-price">
+        <span class="amount" data-en="Demo free">Demo frei</span>
+        <span class="note" data-en="Waves 1–5 free">Wellen 1–5 kostenlos</span>
+      </div>
+      <p class="pd-desc" data-en="MASTIL is a medieval strategy and tower-defense game by Bytewerk Studio for web and Windows. Play offline AI battles in the browser, progress through waves, choose realms and unlock the full version with a license.">
+        MASTIL ist ein Mittelalter-Strategie- und Tower-Defense-Spiel von Bytewerk Studio für Web und Windows. Du spielst offline gegen KI, kämpfst dich durch Wellen, wählst dein Reich und kannst die Vollversion per Lizenz freischalten.
       </p>
-      <a class="btn btn-primary btn-lg" href="https://mastil.online/" target="_blank" rel="noopener"><span data-en="Open mastil.online">mastil.online oeffnen</span> <span class="arr">→</span></a>
+
+      <div class="pd-actions">
+        <a class="btn btn-primary btn-lg" data-toast-trigger href="https://mastil.online/" target="_blank" rel="noopener"><span data-en="Play web demo">Web-Demo spielen</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/bytewerkstudio/mastil.online" target="_blank" rel="noopener" data-en="Project page">Projektseite</a>
+      </div>
+
+      <ul class="pd-features" id="details">
+        <li>Mittelalterliches Strategie- und Tower-Defense-Spiel</li>
+        <li>Offline-Kämpfe gegen KI direkt im Browser spielbar</li>
+        <li>Wellenfortschritt: Wellen 1–5 als freie Demo</li>
+        <li>Reichsauswahl, klare Menüs und atmosphärische Spielwelt</li>
+        <li>Geplanter Online-1v1-Modus mit Socket.IO-Backend</li>
+        <li>Windows-App mit Installer- und Lizenz-Support</li>
+      </ul>
+
+      <dl class="spec-list">
+        <div class="spec-row"><dt data-en="Platform">Plattform</dt><dd>Web-Browser und Windows</dd></div>
+        <div class="spec-row"><dt>Version</dt><dd>3.0.0</dd></div>
+        <div class="spec-row"><dt>Demo</dt><dd>Wellen 1–5 kostenlos, Vollversion ab Welle 6 per Lizenz</dd></div>
+        <div class="spec-row"><dt>Web</dt><dd><a href="https://mastil.online/" target="_blank" rel="noopener">mastil.online öffnen</a></dd></div>
+        <div class="spec-row"><dt>Technik</dt><dd>Electron, HTML Canvas, Express, Socket.IO, SQL.js</dd></div>
+        <div class="spec-row"><dt>Quellprojekt</dt><dd><a href="https://github.com/bytewerkstudio/mastil.online" target="_blank" rel="noopener">Repository ansehen</a></dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="sec-pad" style="padding-top:0" data-screen-label="Mehr">
+<section class="sec sec-subtle">
   <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:34px">
-      <span class="eyebrow" data-en="More games and apps">Weitere Spiele und Apps</span>
-      <h2 class="h2" data-en="More releases from Bytewerk Studio.">Weitere Releases von Bytewerk Studio.</h2>
+    <div class="sec-head-row reveal">
+      <div class="sec-head">
+        <span class="eyebrow" data-en="More games">Weitere Spiele</span>
+        <h2 class="h2" data-en="More releases from Bytewerk Studio.">Weitere Releases von Bytewerk Studio.</h2>
+      </div>
+      <a class="btn btn-ghost" href="shop.html"><span data-en="All products">Alle Produkte</span> <span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <div class="shop-page-grid reveal" data-d="1">
-      <a class="prod" href="burgenwerk.html">
-        <div class="ph app-mark-panel"><span class="badge">Neu</span><img class="app-logo-mark" src="media/burgenwerk-logo.png" alt="BURGENWERK Logo"></div>
-        <div class="body">
-          <span class="cat">Web · Browser · Strategie</span>
+    <div class="shop-grid reveal">
+      <a class="prod-card" href="burgenwerk.html">
+        <div class="prod-stage"><span class="prod-badge">Browser</span><img src="media/burgenwerk-logo.png" alt="BURGENWERK Logo" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Web · Strategie</span>
           <h3>BURGENWERK</h3>
-          <p data-en="Full HTML strategy game: build your castle, defend it against waves and conquer foreign fortresses - runs directly in the browser.">Vollwertiges HTML-Strategiespiel: Baue deine Burg, verteidige sie gegen Wellen und erobere fremde Festungen - laeuft direkt im Browser.</p>
-          <div class="foot"><span class="price" data-en="Free">Kostenlos</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+          <p>HTML-Strategiespiel: Burg bauen, gegen Wellen verteidigen und Festungen erobern.</p>
+          <div class="prod-foot"><span class="prod-price" data-en="Free">Kostenlos</span><span class="prod-go" aria-hidden="true">→</span></div>
         </div>
       </a>
-      <a class="prod" href="neon-dominion.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/neon-dominion-icon.svg" alt="Neon Dominion Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · Premium · Tower Conquest</span>
+      <a class="prod-card" href="neon-dominion.html">
+        <div class="prod-stage"><img src="media/neon-dominion-icon.svg" alt="Neon Dominion Logo" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Windows · Strategie</span>
           <h3>Neon Dominion</h3>
-          <p>Premium-Neon-Tech-Tower-Conquest-Spiel mit 30 Offline-Missionen, lokalen Saves, Achievements, Overdrive und Upgrade Lab.</p>
-          <div class="foot"><span class="price">20,00 €</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+          <p>Tower-Conquest-Strategiespiel mit 30 Offline-Missionen, Overdrive und Upgrade Lab.</p>
+          <div class="prod-foot"><span class="prod-price">20,00 €</span><span class="prod-go" aria-hidden="true">→</span></div>
         </div>
       </a>
-      <a class="prod" href="bytewerk-pdf-text-pro.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/bytewerk-pdf-text-pro-icon.svg" alt="Bytewerk PDF Text Pro Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · PDF/OCR · Lifetime-Lizenz</span>
-          <h3>Bytewerk PDF Text Pro</h3>
-          <p>PDFs in sauberen Text umwandeln, mit OCR fuer Scans, 5 Gratis-PDFs pro Tag und Lifetime-Lizenz.</p>
-          <div class="foot"><span class="price">59,00 €</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
-        </div>
-      </a>
-      <a class="prod" href="updatepilot.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/updatepilot-icon.svg" alt="UpdatePilot Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · Updates · Lebenslange Lizenz</span>
-          <h3>UpdatePilot</h3>
-          <p>Minimaler Windows-Update-Manager mit winget-Scan, freigegebenen Updates, Blocklisten, Technikerprofilen und PDF/CSV-Reports.</p>
-          <div class="foot"><span class="price">12,99 €</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
-        </div>
-      </a>
-      <a class="prod" href="produkt.html">
-        <div class="ph app-mark-panel"><img class="app-logo-mark" src="media/lernreich-logo.png" alt="Lernreich Logo"></div>
-        <div class="body">
-          <span class="cat">Windows · Lernen · Produktivitaet</span>
-          <h3>Lernreich</h3>
-          <p>Eine fokussierte Lern-App mit Fokus-Sanduhr, XP, Streaks, Heatmap, Journal und Wiederholungsplanung.</p>
-          <div class="foot"><span class="price">Kostenlos</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+      <a class="prod-card" href="neon-horde/">
+        <div class="prod-stage"><span class="prod-badge">Browser</span><img src="media/neon-horde-icon.svg" alt="NEON HORDE Logo" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Web · Shooter</span>
+          <h3>NEON HORDE</h3>
+          <p>Auto-Aim-Wave-Shooter im Browser mit 10 Waffen, endlosen Horden, Bossen und Prestige.</p>
+          <div class="prod-foot"><span class="prod-price" data-en="Free">Kostenlos</span><span class="prod-go" aria-hidden="true">→</span></div>
         </div>
       </a>
     </div>
   </div>
 </section>
+
+</main>
 
 <div data-include="footer"></div>
-
-<div class="toast" id="toast" data-en="Opening MASTIL."><span>MASTIL wird geoeffnet.</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite" data-en="Opening MASTIL.">MASTIL wird geöffnet.</div>
 
 <script src="components.js"></script>
-<script src="auth-config.js"></script>
-<script src="auth.js"></script>
 <script src="main.js"></script>
-<script src="ui-v3.js"></script>
-<script src="ui-v4.js"></script>
-<script src="ui-v5.js"></script>
-<script src="background.js"></script>
-  <script src="scene3d.js"></script>
-<script>
-(function () {
-  const btn = document.getElementById('play-btn');
-  const toast = document.getElementById('toast');
-  let timer;
-  if (btn && toast) {
-    btn.addEventListener('click', () => {
-      toast.classList.add('show');
-      clearTimeout(timer);
-      timer = setTimeout(() => toast.classList.remove('show'), 2600);
-    });
-  }
-})();
-</script>
 </body>
 </html>

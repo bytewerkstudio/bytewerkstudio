@@ -29,37 +29,11 @@ Statische Website für bytewerkstudio.com. GitHub Pages veröffentlicht direkt a
 - `main` wird direkt veröffentlicht, deshalb keinen Force-Push und keine
   ungeprüften Sammel-Commits.
 
-## Aktuelle Schichten
+## Aktuelle Schichten (Swiss Minimal)
 
 | Datei | Zweck |
 |---|---|
-| `styles.css` | Basis-Theme |
-| `styles-v3.css` | Editorial-Layer |
-| `styles-auth.css` | Konto und Anmeldung |
-| `styles-claude.css` | Claude-Look und V4-Funktionen, wird zuletzt geladen |
-| `components.js` | Header, Footer, DE/EN |
-| `ui-v4.js` | Suche, Shop-Werkzeuge, Konfigurator |
-| `background.js` | Bewegter Hintergrund, code-only |
-| `styles-3d.css` | Rahmen, Masken und Motion-Schalter der 3D-Szenen |
-| `scene3d.js` | Three.js-Szenen (`stratum`, `contour`), laedt `vendor/` on demand |
-| `scene-studio.js` | Hero-Buehne der Startseite (`#studio-stage`), Modul |
-| `styles-studio3d.css` | Styling der Hero-Buehne |
-| `vendor/three.module.min.js` + `vendor/three.core.min.js` | Three.js r180, lokal - die CSP erlaubt nur `'self'` |
-
-#| `scene-notfound.js`, `styles-notfound.css` | Karteikasten auf der 404-Seite, three.js |
-# Three.js - eine Regel, ein Build
-
-- Szenen laufen ueber `scene3d.js` und den lokalen Build in `vendor/`.
-  Kein CDN: `script-src 'self'` blockt jede fremde Quelle, das faellt erst im
-  Browser auf. Wer eine neue Szene baut, haengt sie als Typ in `scene3d.js`
-  ein - siehe `docs/SZENE3D.md`.
-- Seiten mit eigenem Modul (`scene-studio.js`, `scene-aufbau.js`,
-  `showroom-scene.js`, `marke-3d.js`) laden es als `<script type="module">`
-  und importieren `vendor/three.module.min.js` - niemals eine eigene Kopie.
-- Genau **ein** Three.js-Build im Repo: `vendor/three.module.min.js`
-  (laedt `vendor/three.core.min.js` nach). Weitere Builds im Ordner sind
-  Zwischenstaende und gehoeren nicht ins Repository.
-- Gestaltung: Claude-Look (Papier, Terrakotta, Salbei, serifenlose Ruhe).
-  Linien statt Neon, langsame Bewegung, kein Bloom, kein Partikelregen.
-- Budget: DPR <= 2, <= 2,6 Mio. Pixel, Start erst im Viewport, Pause im
-  Hintergrund-Tab, `prefers-reduced-motion` -> ein statisches Bild.
+| `styles.css` | Einziges Stylesheet — Schweizer Minimalismus (`#ffffff`, `#0a0a0a`, 1px-Raster) |
+| `components.js` | Gemeinsamer Header, Footer und DE/EN-Sprachumschaltung |
+| `main.js` | Mobiles Menü, Scroll-Reveal, Shop-/Arbeiten-Filter, Kontaktformular, Toasts |
+| `logo.svg` | Monochromes Marken-Icon |
