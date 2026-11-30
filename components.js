@@ -1,6 +1,6 @@
 /* ============================================================
    BYTEWERK STUDIO — components.js
-   Shared minimal header, footer and DE/EN language toggle.
+   Minimal header, architectural footer and DE/EN language toggle.
    ============================================================ */
 
 (function () {
@@ -13,11 +13,10 @@
     </svg>`;
 
   const NAV_LINKS = [
-    { href: 'index.html#leistungen', de: 'Leistungen', en: 'Services', match: 'softwareentwicklung-ludwigshafen' },
-    { href: 'arbeiten.html',         de: 'Arbeiten',   en: 'Work',     match: 'arbeiten' },
-    { href: 'shop.html',             de: 'Shop',       en: 'Shop',     match: 'shop' },
-    { href: 'studio.html',           de: 'Studio',     en: 'Studio',   match: 'studio' },
-    { href: 'kontakt.html',          de: 'Kontakt',    en: 'Contact',  match: 'kontakt' },
+    { href: 'arbeiten.html', de: 'Arbeiten', en: 'Work',    match: 'arbeiten' },
+    { href: 'shop.html',     de: 'Shop',     en: 'Shop',    match: 'shop' },
+    { href: 'studio.html',   de: 'Studio',   en: 'Studio',  match: 'studio' },
+    { href: 'kontakt.html',  de: 'Kontakt',  en: 'Contact', match: 'kontakt' },
   ];
 
   const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
@@ -41,16 +40,16 @@
           ${LOGO}
           <span class="brand-name">Bytewerk <span>Studio</span></span>
         </a>
-        <nav class="nav-links" aria-label="Hauptnavigation" data-en-aria="Main navigation">
-          ${linksHTML()}
-        </nav>
         <div class="nav-right">
+          <nav class="nav-links" aria-label="Hauptnavigation" data-en-aria="Main navigation">
+            ${linksHTML()}
+          </nav>
+          <span class="nav-sep" aria-hidden="true"></span>
           ${langToggle}
-          <a class="btn btn-primary btn-sm" href="kontakt.html" data-en="Start a project <span class=&quot;arr&quot;>→</span>">Projekt starten <span class="arr">→</span></a>
           <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" data-en-aria="Open menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <line x1="4" y1="9" x2="20" y2="9"/>
-              <line x1="4" y1="15" x2="20" y2="15"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <line x1="5" y1="9.5" x2="19" y2="9.5"/>
+              <line x1="5" y1="14.5" x2="19" y2="14.5"/>
             </svg>
           </button>
         </div>
@@ -59,7 +58,7 @@
     <div class="mobile-menu" id="mobile-menu" aria-label="Mobiles Menü" data-en-aria="Mobile menu">
       ${linksHTML()}
       <div class="mobile-menu-foot">
-        <a class="btn btn-primary btn-lg" href="kontakt.html" data-en="Start a project <span class=&quot;arr&quot;>→</span>">Projekt starten <span class="arr">→</span></a>
+        <a class="footer-mail" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
         ${langToggle}
       </div>
     </div>`;
@@ -67,39 +66,25 @@
   const FOOTER = `
     <footer class="footer">
       <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-col">
-            <a class="brand" href="index.html" aria-label="Bytewerk Studio">
-              ${LOGO}
-              <span class="brand-name">Bytewerk <span>Studio</span></span>
-            </a>
-            <p class="footer-blurb" data-en="Software, web and app development, IT services and digital products from Ludwigshafen am Rhein.">Software, Web- &amp; App-Entwicklung, IT-Dienstleistungen und digitale Produkte aus Ludwigshafen am Rhein.</p>
-          </div>
-          <div class="footer-col">
-            <h4 data-en="Services">Leistungen</h4>
-            <a href="softwareentwicklung-ludwigshafen.html" data-en="Software development">Softwareentwicklung</a>
-            <a href="softwareentwicklung-ludwigshafen.html#webentwicklung" data-en="Web development">Web-Entwicklung</a>
-            <a href="softwareentwicklung-ludwigshafen.html#app-entwicklung" data-en="App development">App-Entwicklung</a>
-            <a href="softwareentwicklung-ludwigshafen.html#it-dienstleistungen" data-en="IT services">IT-Dienstleistungen</a>
-          </div>
-          <div class="footer-col">
-            <h4 data-en="Studio">Studio</h4>
+        <div class="footer-row footer-row--top">
+          <a class="brand" href="index.html" aria-label="Bytewerk Studio">
+            ${LOGO}
+            <span class="brand-name">Bytewerk <span>Studio</span></span>
+          </a>
+          <a class="footer-mail" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+        </div>
+        <div class="footer-row footer-row--bottom">
+          <span>© <span data-year>2026</span> Bytewerk Studio · Ludwigshafen am Rhein</span>
+          <nav class="footer-links" aria-label="Footer-Navigation" data-en-aria="Footer navigation">
+            <a href="softwareentwicklung-ludwigshafen.html" data-en="Services">Leistungen</a>
             <a href="arbeiten.html" data-en="Work">Arbeiten</a>
-            <a href="shop.html" data-en="Shop">Shop</a>
-            <a href="index.html#preise" data-en="Pricing">Preise</a>
-            <a href="studio.html" data-en="About us">Über uns</a>
+            <a href="shop.html">Shop</a>
+            <a href="studio.html">Studio</a>
             <a href="kontakt.html" data-en="Contact">Kontakt</a>
-          </div>
-          <div class="footer-col">
-            <h4 data-en="Legal">Rechtliches</h4>
             <a href="impressum.html" data-en="Imprint">Impressum</a>
             <a href="datenschutz.html" data-en="Privacy">Datenschutz</a>
             <a href="agb.html" data-en="Terms">AGB</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© <span data-year>2026</span> Bytewerk Studio · Ludwigshafen am Rhein</span>
-          <a class="footer-mail" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+          </nav>
         </div>
       </div>
     </footer>`;

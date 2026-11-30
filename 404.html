@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Nicht gefunden — Bytewerk Studio</title>
+<title>404 — Bytewerk Studio</title>
 <meta name="description" content="Diese Seite wurde nicht gefunden.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,23 +23,21 @@
 <main id="main" class="wrap nf-wrap">
   <header class="nf-head reveal">
     <span class="eyebrow">404</span>
-    <h1 class="display" data-en="Page not found.">Seite nicht gefunden.</h1>
-    <p class="lead" data-en="This link may be outdated or the page was removed. Here are the direct paths back.">
-      Dieser Link ist möglicherweise veraltet oder die Seite wurde entfernt. Hier geht es direkt weiter.
-    </p>
+    <h1 class="display" data-en="Not found.">Nicht gefunden.</h1>
+    <p class="lead" data-en="This page no longer exists.">Diese Seite existiert nicht mehr.</p>
     <div class="nf-actions">
-      <a class="btn btn-primary btn-lg" href="index.html"><span data-en="Back home">Zur Startseite</span> <span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost btn-lg" href="shop.html">Shop</a>
+      <a class="btn btn-primary" href="index.html" data-en="Home">Startseite</a>
+      <a class="text-link" href="shop.html">Shop <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </header>
 
-  <nav class="nf-index reveal" aria-label="Seitenverzeichnis" data-en-aria="Site index">
-    <a href="index.html"><span class="n">01</span><span data-en="Home">Startseite</span><span class="ar" aria-hidden="true">→</span></a>
-    <a href="arbeiten.html"><span class="n">02</span><span data-en="Work">Arbeiten</span><span class="ar" aria-hidden="true">→</span></a>
-    <a href="shop.html"><span class="n">03</span><span>Shop</span><span class="ar" aria-hidden="true">→</span></a>
-    <a href="studio.html"><span class="n">04</span><span>Studio</span><span class="ar" aria-hidden="true">→</span></a>
-    <a href="kontakt.html"><span class="n">05</span><span data-en="Contact">Kontakt</span><span class="ar" aria-hidden="true">→</span></a>
-  </nav>
+  <ol class="reg-list reveal" aria-label="Seitenverzeichnis" data-en-aria="Site index">
+    <li class="reg-row"><a class="reg-link" href="index.html"><span class="reg-no">01</span><span class="reg-name" data-en="Home">Startseite</span><span class="reg-sub"></span><span class="reg-price"></span><span class="reg-arrow" aria-hidden="true">→</span></a></li>
+    <li class="reg-row"><a class="reg-link" href="arbeiten.html"><span class="reg-no">02</span><span class="reg-name" data-en="Work">Arbeiten</span><span class="reg-sub"></span><span class="reg-price"></span><span class="reg-arrow" aria-hidden="true">→</span></a></li>
+    <li class="reg-row"><a class="reg-link" href="shop.html"><span class="reg-no">03</span><span class="reg-name">Shop</span><span class="reg-sub"></span><span class="reg-price"></span><span class="reg-arrow" aria-hidden="true">→</span></a></li>
+    <li class="reg-row"><a class="reg-link" href="studio.html"><span class="reg-no">04</span><span class="reg-name">Studio</span><span class="reg-sub"></span><span class="reg-price"></span><span class="reg-arrow" aria-hidden="true">→</span></a></li>
+    <li class="reg-row"><a class="reg-link" href="kontakt.html"><span class="reg-no">05</span><span class="reg-name" data-en="Contact">Kontakt</span><span class="reg-sub"></span><span class="reg-price"></span><span class="reg-arrow" aria-hidden="true">→</span></a></li>
+  </ol>
 </main>
 
 <div data-include="footer"></div>

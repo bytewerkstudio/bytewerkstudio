@@ -163,7 +163,7 @@
   const index = document.getElementById('work-index');
   if (!index) return;
 
-  const rows = [...index.querySelectorAll('.cat-row')];
+  const rows = [...index.querySelectorAll('.reg-row')];
   const buttons = [...document.querySelectorAll('[data-work-filter]')];
   const visibleEl = document.getElementById('work-visible');
 
