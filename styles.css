@@ -534,86 +534,6 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--ink-secondary);
 }
 
-/* ---------- Selected Work Gallery (Home) ---------- */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 3.6vw, 48px) clamp(20px, 2.8vw, 32px);
-}
-
-.gallery-card {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-}
-
-.gallery-card--wide {
-  grid-column: 1 / -1;
-}
-
-.gallery-frame {
-  aspect-ratio: 16 / 10;
-  background: var(--bg-plate);
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.gallery-card--wide .gallery-frame {
-  aspect-ratio: 21 / 10;
-  max-height: 540px;
-}
-
-.gallery-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.65s var(--ease);
-}
-
-.gallery-card:hover .gallery-frame img {
-  transform: scale(1.018);
-}
-
-.gallery-meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 2px;
-}
-
-.gallery-meta-left {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.gallery-title {
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.gallery-sub {
-  font-size: 13.5px;
-  color: var(--ink-muted);
-}
-
-.gallery-price {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
-  white-space: nowrap;
-  transition: color 0.18s ease;
-}
-
-.gallery-card:hover .gallery-price { color: var(--ink); }
-
 /* ---------- Minimal Register List (Home Shop & Arbeiten) ---------- */
 .reg-list {
   border-top: 1px solid var(--border);
@@ -1578,14 +1498,12 @@ ul, ol { padding: 0; list-style: none; }
 
   .hero-top,
   .ledger-layout,
-  .gallery-grid,
   .case-item,
   .pd-grid,
   .contact-grid,
   .legal-grid,
   .nf-wrap { grid-template-columns: 1fr; }
 
-  .gallery-card--wide .gallery-frame { aspect-ratio: 16 / 10; }
   .case-item--flip .case-media { order: 0; }
   .pd-visual, .legal-toc { position: static; }
 
