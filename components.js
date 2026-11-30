@@ -13,10 +13,11 @@
     </svg>`;
 
   const NAV_LINKS = [
-    { href: 'arbeiten.html', de: 'Arbeiten', en: 'Work',    match: 'arbeiten' },
-    { href: 'shop.html',     de: 'Shop',     en: 'Shop',    match: 'shop' },
-    { href: 'studio.html',   de: 'Studio',   en: 'Studio',  match: 'studio' },
-    { href: 'kontakt.html',  de: 'Kontakt',  en: 'Contact', match: 'kontakt' },
+    { href: 'softwareentwicklung-ludwigshafen.html', de: 'Leistungen', en: 'Services', match: 'softwareentwicklung-ludwigshafen' },
+    { href: 'arbeiten.html',                         de: 'Arbeiten',   en: 'Work',     match: 'arbeiten' },
+    { href: 'shop.html',                             de: 'Shop',       en: 'Shop',     match: 'shop' },
+    { href: 'studio.html',                           de: 'Studio',     en: 'Studio',   match: 'studio' },
+    { href: 'kontakt.html',                          de: 'Kontakt',    en: 'Contact',  match: 'kontakt' },
   ];
 
   const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
