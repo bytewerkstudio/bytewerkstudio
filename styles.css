@@ -1805,7 +1805,13 @@ body.home-screen .nav {
 
   body.home-screen .nav { height: 64px; }
   body.home-screen .mobile-menu { top: 64px; }
-  .home-bar { padding-block: 12px; font-size: 12px; }
+  .home-bar { padding-block: 11px; }
+  .home-bar-mail { display: none; }
+  .home-bar-inner { gap: 4px 12px; }
+  .home-bar-links { order: 1; gap: 14px; font-size: 11.5px; }
+  .home-bar-copy { order: 2; font-size: 10.5px; opacity: 0.72; }
+  .footer-row--bottom > span { order: 2; font-size: 11.5px; opacity: 0.78; }
+  .footer-row--bottom > .footer-links { order: 1; }
 
   .case-item--flip .case-media { order: 0; }
   .pd-visual, .legal-toc { position: static; }
