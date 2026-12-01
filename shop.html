@@ -17,7 +17,7 @@
 <meta property="og:description" content="Offline-Apps, Einmal-Lizenzen und Spiele von Bytewerk Studio.">
 <meta property="og:url" content="https://bytewerkstudio.com/shop.html">
 <meta property="og:image" content="https://bytewerkstudio.com/media/hero-abstract.jpg">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +54,7 @@
 
 <section class="page-head">
   <div class="wrap">
-    <div class="crumb reveal"><a href="index.html" data-en="Home">Start</a> <span class="sep">/</span> <span>Shop</span></div>
+    <nav class="crumb reveal" aria-label="Breadcrumb"><a href="index.html" data-en="Home">Start</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Shop</span></nav>
     <h1 class="display reveal">Shop.</h1>
     <p class="lead reveal" data-en="Offline desktop software, one-time licenses and browser games. No subscriptions.">
       Offline-Software, Einmal-Lizenzen und Browserspiele. Ohne Abo.
@@ -76,7 +76,7 @@
         <button type="button" class="sort-btn" aria-pressed="false" data-shop-sort="price-asc" data-en="Price ↑">Preis ↑</button>
         <button type="button" class="sort-btn" aria-pressed="false" data-shop-sort="price-desc" data-en="Price ↓">Preis ↓</button>
       </div>
-      <span class="shop-count" id="shop-count" aria-live="polite">11 von 11 Produkten</span>
+      <span class="shop-count" id="shop-count" aria-live="polite" aria-atomic="true">11 von 11 Produkten</span>
     </div>
 
     <div class="filter-row reveal" role="group" aria-label="Kategorie wählen" data-en-aria="Filter by category">
@@ -89,109 +89,112 @@
 
     <div class="shop-grid reveal" id="shop-grid">
       <a class="prod-card" data-cat="app free" data-name="Lernreich" data-price="0" href="produkt.html">
-        <div class="prod-stage"><img src="media/lernreich-logo.png" alt="Lernreich Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/lernreich-logo.png" alt="Lernreich Logo" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>Lernreich</h3><span class="prod-price" data-en="Free">Kostenlos</span></div>
-          <span class="prod-cat">Windows · Lernen</span>
+          <div class="prod-top"><h2>Lernreich</h2><span class="prod-price" data-en="Free">Kostenlos</span></div>
+          <span class="prod-cat" data-en="Windows · Learning">Windows · Lernen</span>
           <p data-en="Focus timer, XP, streaks, heatmap and repetition planning.">Fokus-Sanduhr, XP, Streaks, Heatmap und Wiederholungen.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="app free" data-name="Prüfungs-Countdown" data-price="0" href="pruefungs-countdown.html">
-        <div class="prod-stage"><img src="media/pruefungs-countdown-logo.png" alt="Prüfungs-Countdown Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/pruefungs-countdown-logo.png" alt="Prüfungs-Countdown Logo" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>Prüfungs-Countdown</h3><span class="prod-price" data-en="Free">Kostenlos</span></div>
-          <span class="prod-cat">Windows · Prüfung</span>
+          <div class="prod-top"><h2>Prüfungs-Countdown</h2><span class="prod-price" data-en="Free">Kostenlos</span></div>
+          <span class="prod-cat" data-en="Windows · Exams">Windows · Prüfung</span>
           <p data-en="Exam countdowns, study goals, focus timer and local exports.">Prüfungscountdowns, Lernziele, Timer und lokale Exporte.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="app paid" data-name="Lernreich Pro" data-price="9.99" href="lernreich-pro.html">
-        <div class="prod-stage"><img src="media/lernreich-pro-icon.svg" alt="Lernreich Pro Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/lernreich-pro-icon.svg" alt="Lernreich Pro Logo" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>Lernreich Pro</h3><span class="prod-price">9,99 €</span></div>
-          <span class="prod-cat">Windows · Fokus</span>
+          <div class="prod-top"><h2>Lernreich Pro</h2><span class="prod-price">9,99 €</span></div>
+          <span class="prod-cat" data-en="Windows · Focus">Windows · Fokus</span>
           <p data-en="Offline focus workspace with SQLite storage, journal and statistics.">Offline-Fokus-App mit SQLite-Speicher, Journal und Statistiken.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="app paid" data-name="KeyForge Vault" data-price="12.99" href="keyforge-vault.html">
-        <div class="prod-stage"><img src="media/keyforge-vault-icon.svg" alt="KeyForge Vault Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/keyforge-vault-icon.svg" alt="KeyForge Vault Logo" loading="lazy" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>KeyForge Vault</h3><span class="prod-price">12,99 €</span></div>
+          <div class="prod-top"><h2>KeyForge Vault</h2><span class="prod-price">12,99 €</span></div>
           <span class="prod-cat">Windows · Security</span>
           <p data-en="Encrypted offline password vault with AES-256-GCM and security audit.">Verschlüsselter Passwort-Vault mit AES-256-GCM und Audit.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="app paid" data-name="LumaWeek Planner" data-price="5.99" href="lumaweek-planner.html">
-        <div class="prod-stage"><img src="media/lumaweek-icon.svg" alt="LumaWeek Planner Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/lumaweek-icon.svg" alt="LumaWeek Planner Logo" loading="lazy" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>LumaWeek Planner</h3><span class="prod-price">5,99 €</span></div>
-          <span class="prod-cat">Windows · Planung</span>
+          <div class="prod-top"><h2>LumaWeek Planner</h2><span class="prod-price">5,99 €</span></div>
+          <span class="prod-cat" data-en="Windows · Planning">Windows · Planung</span>
           <p data-en="Weekly and yearly planner with tasks, notes, PDF export and backups.">Wochen- und Jahresplaner mit Aufgaben, Notizen und PDF-Export.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="app paid" data-name="UpdatePilot" data-price="12.99" href="updatepilot.html">
-        <div class="prod-stage"><img src="media/updatepilot-icon.svg" alt="UpdatePilot Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/updatepilot-icon.svg" alt="UpdatePilot Logo" loading="lazy" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>UpdatePilot</h3><span class="prod-price">12,99 €</span></div>
+          <div class="prod-top"><h2>UpdatePilot</h2><span class="prod-price">12,99 €</span></div>
           <span class="prod-cat">Windows · Updates</span>
           <p data-en="winget update manager with blocklists, profiles and PDF/CSV reports.">winget-Update-Manager mit Blocklisten, Profilen und Reports.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="app paid" data-name="Bytewerk PDF Text Pro" data-price="59" href="bytewerk-pdf-text-pro.html">
-        <div class="prod-stage"><img src="media/bytewerk-pdf-text-pro-icon.svg" alt="Bytewerk PDF Text Pro Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/bytewerk-pdf-text-pro-icon.svg" alt="Bytewerk PDF Text Pro Logo" loading="lazy" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>Bytewerk PDF Text Pro</h3><span class="prod-price">59,00 €</span></div>
+          <div class="prod-top"><h2>Bytewerk PDF Text Pro</h2><span class="prod-price">59,00 €</span></div>
           <span class="prod-cat">Windows · PDF &amp; OCR</span>
           <p data-en="PDF to clean text with OCR for scans and 5 free PDFs per day.">PDF zu Text mit OCR für Scans und 5 Gratis-PDFs pro Tag.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="game free" data-name="BURGENWERK" data-price="0" href="burgenwerk.html">
-        <div class="prod-stage"><img src="media/burgenwerk-logo.png" alt="BURGENWERK Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/burgenwerk-logo.png" alt="BURGENWERK Logo" loading="lazy" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>BURGENWERK</h3><span class="prod-price" data-en="Free">Kostenlos</span></div>
-          <span class="prod-cat">Web · Strategie</span>
+          <div class="prod-top"><h2>BURGENWERK</h2><span class="prod-price" data-en="Free">Kostenlos</span></div>
+          <span class="prod-cat" data-en="Web · Strategy">Web · Strategie</span>
           <p data-en="Build, defend and conquer fortresses directly in your browser.">Burg bauen, verteidigen und Festungen erobern — im Browser.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="game free" data-name="NEON HORDE" data-price="0" href="neon-horde/">
-        <div class="prod-stage"><img src="media/neon-horde-icon.svg" alt="NEON HORDE Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/neon-horde-icon.svg" alt="NEON HORDE Logo" loading="lazy" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>NEON HORDE</h3><span class="prod-price" data-en="Free">Kostenlos</span></div>
-          <span class="prod-cat">Web · Wave-Shooter</span>
+          <div class="prod-top"><h2>NEON HORDE</h2><span class="prod-price" data-en="Free">Kostenlos</span></div>
+          <span class="prod-cat" data-en="Web · Wave Shooter">Web · Wave-Shooter</span>
           <p data-en="Browser wave shooter with 10 weapons, bosses and prestige.">Wave-Shooter im Browser mit 10 Waffen, Bossen und Prestige.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="game free" data-name="MASTIL" data-price="0" href="mastil.html">
-        <div class="prod-stage"><img src="media/mastil-logo.jpg" alt="MASTIL Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/mastil-logo.jpg" alt="MASTIL Logo" loading="lazy" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>MASTIL</h3><span class="prod-price" data-en="Demo free">Demo frei</span></div>
-          <span class="prod-cat">Web &amp; Windows · Strategie</span>
+          <div class="prod-top"><h2>MASTIL</h2><span class="prod-price" data-en="Demo free">Demo frei</span></div>
+          <span class="prod-cat" data-en="Web &amp; Windows · Strategy">Web &amp; Windows · Strategie</span>
           <p data-en="Medieval tower defense against offline AI. Waves 1–5 free.">Mittelalter-Tower-Defense gegen Offline-KI. Wellen 1–5 frei.</p>
         </div>
       </a>
 
       <a class="prod-card" data-cat="game paid" data-name="Neon Dominion" data-price="20" href="neon-dominion.html">
-        <div class="prod-stage"><img src="media/neon-dominion-icon.svg" alt="Neon Dominion Logo" loading="lazy"></div>
+        <div class="prod-stage"><img src="media/neon-dominion-icon.svg" alt="Neon Dominion Logo" loading="lazy" decoding="async"></div>
         <div class="prod-body">
-          <div class="prod-top"><h3>Neon Dominion</h3><span class="prod-price">20,00 €</span></div>
+          <div class="prod-top"><h2>Neon Dominion</h2><span class="prod-price">20,00 €</span></div>
           <span class="prod-cat">Windows · Tower Conquest</span>
           <p data-en="30 offline strategy missions with Overdrive and Upgrade Lab.">30 Offline-Strategiemissionen mit Overdrive und Upgrade Lab.</p>
         </div>
       </a>
     </div>
 
-    <div class="shop-empty" id="shop-empty" hidden data-en="No products match your filter.">Keine Produkte gefunden.</div>
+    <div class="shop-empty" id="shop-empty" hidden>
+      <p data-en="No products match your filter.">Keine Produkte gefunden.</p>
+      <button type="button" class="text-link" id="shop-reset" data-en="Reset filters">Filter zurücksetzen</button>
+    </div>
 
-    <p class="shop-footnote" data-en="Offline apps, one-time licenses. Inquiries and purchases via <a href=&quot;mailto:Haqmalh@icloud.com&quot;>Haqmalh@icloud.com</a>">
-      Offline-Apps, Einmal-Lizenzen. Fragen und Kauf per E-Mail an <a href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+    <p class="shop-footnote" data-en="Offline apps, one-time licenses. Inquiries and purchases via <a href=&quot;mailto:Haqmalh@icloud.com&quot;>Haqmalh@icloud.com</a>.">
+      Offline-Apps, Einmal-Lizenzen. Fragen und Kauf per E-Mail an <a href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>.
     </p>
   </div>
 </section>

@@ -1,7 +1,7 @@
 /* ============================================================
    BYTEWERK STUDIO — main.js
    Sticky nav, mobile menu, subtle dual-plane depth on home,
-   scroll reveal, shop & work filters, copy-to-clipboard, forms.
+   scroll reveal, shop & work filters, legal TOC, copy, forms.
    ============================================================ */
 
 /* ---------- Sticky nav border ---------- */
@@ -13,25 +13,83 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
 
-/* ---------- Mobile menu ---------- */
+/* ---------- Mobile menu (ARIA, inert & keyboard focus management) ---------- */
 (function () {
   const toggle = document.querySelector('.nav-toggle');
-  const menu = document.querySelector('.mobile-menu');
+  const menu = document.getElementById('mobile-menu') || document.querySelector('.mobile-menu');
   if (!toggle || !menu) return;
 
-  const setOpen = (open) => {
-    menu.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
+  const focusableSel = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  const syncToggleLabel = (open) => {
+    const isEn = document.documentElement.lang === 'en';
+    const label = open
+      ? (isEn ? 'Close menu' : 'Menü schließen')
+      : (isEn ? 'Open menu' : 'Menü öffnen');
+    toggle.setAttribute('aria-label', label);
   };
 
-  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false);
+  const setOpen = (open, restoreFocus) => {
+    const wasOpen = menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    menu.inert = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    syncToggleLabel(open);
+    document.body.style.overflow = open ? 'hidden' : '';
+
+    if (open && !wasOpen) {
+      requestAnimationFrame(() => {
+        const first = menu.querySelector(focusableSel);
+        if (first) first.focus();
+      });
+    } else if (!open && wasOpen && restoreFocus) {
+      toggle.focus();
+    }
+  };
+
+  // Ensure initial inert / aria-hidden state
+  menu.setAttribute('aria-hidden', 'true');
+  menu.inert = true;
+  syncToggleLabel(false);
+
+  toggle.addEventListener('click', () => {
+    const opening = !menu.classList.contains('open');
+    setOpen(opening, !opening);
   });
+
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false, false)));
+
+  window.addEventListener('keydown', (e) => {
+    if (!menu.classList.contains('open')) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      setOpen(false, true);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const items = [toggle, ...menu.querySelectorAll(focusableSel)];
+      if (items.length < 2) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 860 && menu.classList.contains('open')) setOpen(false);
+    if (window.innerWidth > 860 && menu.classList.contains('open')) setOpen(false, false);
+  });
+
+  document.addEventListener('bw:lang', () => {
+    syncToggleLabel(menu.classList.contains('open'));
   });
 })();
 
@@ -131,6 +189,7 @@
   const searchInput = document.getElementById('shop-search');
   const countEl = document.getElementById('shop-count');
   const emptyEl = document.getElementById('shop-empty');
+  const resetBtn = document.getElementById('shop-reset');
 
   cards.forEach((card, i) => { card.dataset.order = String(i); });
 
@@ -148,10 +207,11 @@
 
   function apply() {
     const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    const locale = document.documentElement.lang || 'de';
 
     const sorted = [...cards].sort((a, b) => {
       if (activeSort === 'name') {
-        return (a.dataset.name || '').localeCompare(b.dataset.name || '', 'de');
+        return (a.dataset.name || '').localeCompare(b.dataset.name || '', locale);
       }
       if (activeSort === 'price-asc') {
         return Number(a.dataset.price || 0) - Number(b.dataset.price || 0);
@@ -168,7 +228,7 @@
     sorted.forEach(card => {
       const cats = (card.dataset.cat || '').split(/\s+/);
       const matchCat = activeFilter === 'all' || cats.includes(activeFilter);
-      const hay = (card.textContent || '').toLowerCase();
+      const hay = ((card.textContent || '') + ' ' + (card.dataset.name || '') + ' ' + (card.dataset.cat || '')).toLowerCase();
       const matchQuery = !q || hay.includes(q);
       const showCard = matchCat && matchQuery;
       card.classList.toggle('hide', !showCard);
@@ -179,14 +239,18 @@
     if (emptyEl) emptyEl.hidden = visible > 0;
   }
 
+  function setFilter(next) {
+    activeFilter = next || 'all';
+    chips.forEach(c => {
+      const isActive = (c.dataset.shopFilter || 'all') === activeFilter;
+      c.classList.toggle('active', isActive);
+      c.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
   chips.forEach(chip => {
     chip.addEventListener('click', () => {
-      activeFilter = chip.dataset.shopFilter || 'all';
-      chips.forEach(c => {
-        const isActive = c === chip;
-        c.classList.toggle('active', isActive);
-        c.setAttribute('aria-pressed', String(isActive));
-      });
+      setFilter(chip.dataset.shopFilter || 'all');
       apply();
     });
   });
@@ -206,6 +270,7 @@
   if (searchInput) {
     searchInput.addEventListener('input', apply);
     window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) {
         e.preventDefault();
         searchInput.focus();
@@ -217,6 +282,15 @@
           searchInput.blur();
         }
       }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      setFilter('all');
+      apply();
+      if (searchInput) searchInput.focus();
     });
   }
 
@@ -256,44 +330,114 @@
   });
 })();
 
+/* ---------- Legal TOC active highlight ---------- */
+(function () {
+  const toc = document.querySelector('.legal-toc');
+  if (!toc) return;
+
+  const links = [...toc.querySelectorAll('a[href^="#"]')];
+  const sections = links
+    .map(a => document.getElementById(a.getAttribute('href').slice(1)))
+    .filter(Boolean);
+  if (!sections.length) return;
+
+  function setActive(id) {
+    links.forEach(a => {
+      const match = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', match);
+      if (match) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  const initialHash = location.hash ? location.hash.slice(1) : '';
+  setActive(sections.some(s => s.id === initialHash) ? initialHash : sections[0].id);
+
+  links.forEach(a => {
+    a.addEventListener('click', () => setActive(a.getAttribute('href').slice(1)));
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) setActive(e.target.id);
+      });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+    sections.forEach(s => io.observe(s));
+  }
+})();
+
 /* ---------- Contact form (kontakt.html) ---------- */
 (function () {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
   const success = document.getElementById('form-success');
+  const mailtoFallback = document.getElementById('form-mailto');
   const fields = [...form.querySelectorAll('[required]')];
 
   function validate(field) {
     const wrap = field.closest('.field');
     const invalid = !field.checkValidity() || !String(field.value || '').trim();
     if (wrap) wrap.classList.toggle('invalid', invalid);
+    if (invalid) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
     return !invalid;
   }
 
-  fields.forEach(f => f.addEventListener('input', () => validate(f)));
+  fields.forEach(f => {
+    f.addEventListener('blur', () => {
+      if (String(f.value || '').trim() || f.closest('.field')?.classList.contains('invalid')) {
+        validate(f);
+      }
+    });
+    f.addEventListener('input', () => {
+      if (f.closest('.field')?.classList.contains('invalid')) {
+        validate(f);
+      }
+    });
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const ok = fields.map(validate).every(Boolean);
-    if (!ok) return;
+    const invalidFields = fields.filter(f => !validate(f));
+    if (invalidFields.length) {
+      invalidFields[0].focus();
+      return;
+    }
 
+    const isEn = document.documentElement.lang === 'en';
     const data = new FormData(form);
-    const body = [
-      'Name: ' + data.get('name'),
-      'E-Mail: ' + data.get('email'),
-      'Projektart: ' + data.get('type'),
-      'Budget: ' + data.get('budget'),
-      '',
-      String(data.get('message') || '')
-    ].join('\n');
+    const subject = isEn
+      ? 'Project inquiry — Bytewerk Studio'
+      : 'Projektanfrage an Bytewerk Studio';
+    const body = isEn
+      ? [
+          'Name: ' + data.get('name'),
+          'Email: ' + data.get('email'),
+          'Topic: ' + data.get('type'),
+          'Budget: ' + data.get('budget'),
+          '',
+          String(data.get('message') || '')
+        ].join('\n')
+      : [
+          'Name: ' + data.get('name'),
+          'E-Mail: ' + data.get('email'),
+          'Bereich: ' + data.get('type'),
+          'Rahmen: ' + data.get('budget'),
+          '',
+          String(data.get('message') || '')
+        ].join('\n');
 
-    if (success) success.classList.add('show');
-    window.location.href =
+    const href =
       'mailto:Haqmalh@icloud.com?subject=' +
-      encodeURIComponent('Projektanfrage an Bytewerk Studio') +
+      encodeURIComponent(subject) +
       '&body=' +
       encodeURIComponent(body);
+
+    if (mailtoFallback) mailtoFallback.setAttribute('href', href);
+    if (success) success.classList.add('show');
+    window.location.href = href;
   });
 })();
 
@@ -310,27 +454,42 @@
     timer = setTimeout(() => toast.classList.remove('show'), 2400);
   }
 
+  function legacyCopy(value, onSuccess) {
+    const ta = document.createElement('textarea');
+    ta.value = value;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (document.execCommand('copy')) onSuccess();
+    } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
   document.querySelectorAll('[data-toast-trigger]').forEach(el => {
     el.addEventListener('click', () => showToast());
   });
 
   document.querySelectorAll('[data-copy]').forEach(btn => {
+    let copiedTimer;
     btn.addEventListener('click', () => {
       const value = btn.dataset.copy || '';
       if (!value) return;
       const isEn = document.documentElement.lang === 'en';
       const msg = isEn ? 'Email copied.' : 'E-Mail kopiert.';
+      const onSuccess = () => {
+        showToast(msg);
+        btn.classList.add('copied');
+        clearTimeout(copiedTimer);
+        copiedTimer = setTimeout(() => btn.classList.remove('copied'), 1800);
+      };
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(() => showToast(msg)).catch(() => {});
+        navigator.clipboard.writeText(value).then(onSuccess).catch(() => legacyCopy(value, onSuccess));
       } else {
-        const ta = document.createElement('textarea');
-        ta.value = value;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); showToast(msg); } catch (_) {}
-        document.body.removeChild(ta);
+        legacyCopy(value, onSuccess);
       }
     });
   });

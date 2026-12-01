@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Arbeiten — Bytewerk Studio</title>
+<title data-en="Work — Bytewerk Studio">Arbeiten — Bytewerk Studio</title>
 <meta name="description" content="Elf eigene Produkte von Bytewerk Studio: Windows-Apps für Fokus, Sicherheit und Planung sowie Spiele für Web und Windows.">
 <link rel="canonical" href="https://bytewerkstudio.com/arbeiten.html">
 <meta property="og:type" content="website">
@@ -17,6 +17,7 @@
 <meta property="og:image" content="https://bytewerkstudio.com/media/hero-abstract.jpg">
 <meta property="og:site_name" content="Bytewerk Studio">
 <meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +55,7 @@
 
 <section class="page-head">
   <div class="wrap">
-    <div class="crumb reveal"><a href="index.html" data-en="Home">Start</a> <span class="sep">/</span> <span data-en="Work">Arbeiten</span></div>
+    <nav class="crumb reveal" aria-label="Breadcrumb"><a href="index.html" data-en="Home">Start</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page" data-en="Work">Arbeiten</span></nav>
     <h1 class="display reveal" data-en="Work.">Arbeiten.</h1>
     <p class="lead reveal" data-en="Eleven own releases — seven Windows apps and four games.">
       Elf eigene Veröffentlichungen — sieben Windows-Apps und vier Spiele.
@@ -65,12 +66,12 @@
 <section class="sec-tight" id="verzeichnis">
   <div class="wrap">
     <div class="sec-head-row reveal">
-      <div class="filter-row" style="margin-bottom:0" role="group" aria-label="Produkte filtern" data-en-aria="Filter products">
+      <div class="filter-row" role="group" aria-label="Produkte filtern" data-en-aria="Filter products">
         <button type="button" class="chip active" data-work-filter="all" aria-pressed="true" data-en="All (11)">Alle (11)</button>
         <button type="button" class="chip" data-work-filter="app" aria-pressed="false" data-en="Apps (7)">Apps (7)</button>
         <button type="button" class="chip" data-work-filter="game" aria-pressed="false" data-en="Games (4)">Spiele (4)</button>
       </div>
-      <p class="shop-count" aria-live="polite"><span id="work-visible">11</span> / 11</p>
+      <p class="shop-count" aria-live="polite" aria-atomic="true"><span id="work-visible">11</span> / 11</p>
     </div>
 
     <ol class="reg-list reveal" id="work-index">
@@ -78,7 +79,7 @@
         <a class="reg-link" href="produkt.html">
           <span class="reg-no">01</span>
           <span class="reg-name">Lernreich</span>
-          <span class="reg-sub">Windows · Lernen</span>
+          <span class="reg-sub" data-en="Windows · Learning">Windows · Lernen</span>
           <span class="reg-price" data-en="Free">Kostenlos</span>
           <span class="reg-arrow" aria-hidden="true">→</span>
         </a>
@@ -87,7 +88,7 @@
         <a class="reg-link" href="pruefungs-countdown.html">
           <span class="reg-no">02</span>
           <span class="reg-name">Prüfungs-Countdown</span>
-          <span class="reg-sub">Windows · Planung</span>
+          <span class="reg-sub" data-en="Windows · Planning">Windows · Planung</span>
           <span class="reg-price" data-en="Free">Kostenlos</span>
           <span class="reg-arrow" aria-hidden="true">→</span>
         </a>
@@ -96,7 +97,7 @@
         <a class="reg-link" href="lernreich-pro.html">
           <span class="reg-no">03</span>
           <span class="reg-name">Lernreich Pro</span>
-          <span class="reg-sub">Windows · Fokus</span>
+          <span class="reg-sub" data-en="Windows · Focus">Windows · Fokus</span>
           <span class="reg-price">9,99 €</span>
           <span class="reg-arrow" aria-hidden="true">→</span>
         </a>
@@ -114,7 +115,7 @@
         <a class="reg-link" href="lumaweek-planner.html">
           <span class="reg-no">05</span>
           <span class="reg-name">LumaWeek Planner</span>
-          <span class="reg-sub">Windows · Wochen- &amp; Jahresplaner</span>
+          <span class="reg-sub" data-en="Windows · Weekly &amp; yearly planner">Windows · Wochen- &amp; Jahresplaner</span>
           <span class="reg-price">5,99 €</span>
           <span class="reg-arrow" aria-hidden="true">→</span>
         </a>
@@ -141,7 +142,7 @@
         <a class="reg-link" href="burgenwerk.html">
           <span class="reg-no">08</span>
           <span class="reg-name">BURGENWERK</span>
-          <span class="reg-sub">Web · Strategie</span>
+          <span class="reg-sub" data-en="Web · Strategy">Web · Strategie</span>
           <span class="reg-price" data-en="Free">Kostenlos</span>
           <span class="reg-arrow" aria-hidden="true">→</span>
         </a>
@@ -150,7 +151,7 @@
         <a class="reg-link" href="neon-horde/">
           <span class="reg-no">09</span>
           <span class="reg-name">NEON HORDE</span>
-          <span class="reg-sub">Web · Wave-Shooter</span>
+          <span class="reg-sub" data-en="Web · Wave Shooter">Web · Wave-Shooter</span>
           <span class="reg-price" data-en="Free">Kostenlos</span>
           <span class="reg-arrow" aria-hidden="true">→</span>
         </a>
@@ -159,7 +160,7 @@
         <a class="reg-link" href="mastil.html">
           <span class="reg-no">10</span>
           <span class="reg-name">MASTIL</span>
-          <span class="reg-sub">Web &amp; Windows · Strategie</span>
+          <span class="reg-sub" data-en="Web &amp; Windows · Strategy">Web &amp; Windows · Strategie</span>
           <span class="reg-price" data-en="Demo free">Demo frei</span>
           <span class="reg-arrow" aria-hidden="true">→</span>
         </a>
@@ -180,7 +181,7 @@
 <section class="sec" id="einblicke">
   <div class="wrap">
     <div class="sec-head-row reveal">
-      <span class="eyebrow" data-en="Selected cases">Einblicke</span>
+      <h2 class="eyebrow" data-en="Selected cases">Einblicke</h2>
     </div>
 
     <div class="case-list">
@@ -214,7 +215,7 @@
             Offline-Tower-Conquest-Kampagne mit 30 Missionen und Upgrade Lab. Ohne DRM, ohne In-App-Käufe.
           </p>
           <dl class="facts-list">
-            <div><dt data-en="Campaign">Kampagne</dt><dd>30 Missionen</dd></div>
+            <div><dt data-en="Campaign">Kampagne</dt><dd data-en="30 missions">30 Missionen</dd></div>
             <div><dt data-en="Mode">Modus</dt><dd>Offline</dd></div>
             <div><dt data-en="Platform">System</dt><dd>Windows</dd></div>
           </dl>
@@ -224,7 +225,7 @@
 
       <article class="case-item reveal">
         <figure class="case-media">
-          <img src="media/mastil-start-bg.jpg" alt="MASTIL Startbildschirm" loading="lazy" decoding="async" width="1200" height="750">
+          <img src="media/mastil-start-bg.jpg" alt="MASTIL Startbildschirm" data-en-alt="MASTIL start screen" loading="lazy" decoding="async" width="1200" height="750">
         </figure>
         <div class="case-body">
           <span class="eyebrow">03 · Web &amp; Windows</span>
@@ -234,8 +235,8 @@
           </p>
           <dl class="facts-list">
             <div><dt data-en="Platforms">Systeme</dt><dd>Web · Windows</dd></div>
-            <div><dt data-en="Opponent">Modus</dt><dd>Offline-KI</dd></div>
-            <div><dt>Demo</dt><dd>Welle 1–5</dd></div>
+            <div><dt data-en="Opponent">Modus</dt><dd data-en="Offline AI">Offline-KI</dd></div>
+            <div><dt>Demo</dt><dd data-en="Waves 1–5">Wellen 1–5</dd></div>
           </dl>
           <a class="text-link" href="mastil.html"><span data-en="Open product">Ansehen</span> <span class="arr" aria-hidden="true">→</span></a>
         </div>

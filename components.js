@@ -20,7 +20,19 @@
     { href: 'kontakt.html',                          de: 'Kontakt',    en: 'Contact',  match: 'kontakt' },
   ];
 
-  const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
+  const rawPage = location.pathname.split('/').pop();
+  const page = (rawPage || 'index.html').replace(/\.html$/i, '') || 'index';
+
+  const FOOTER_LINKS = [
+    { href: 'softwareentwicklung-ludwigshafen.html', de: 'Leistungen',  en: 'Services', match: 'softwareentwicklung-ludwigshafen' },
+    { href: 'arbeiten.html',                         de: 'Arbeiten',    en: 'Work',     match: 'arbeiten' },
+    { href: 'shop.html',                             de: 'Shop',        en: null,       match: 'shop' },
+    { href: 'studio.html',                           de: 'Studio',      en: null,       match: 'studio' },
+    { href: 'kontakt.html',                          de: 'Kontakt',     en: 'Contact',  match: 'kontakt' },
+    { href: 'impressum.html',                        de: 'Impressum',   en: 'Imprint',  match: 'impressum' },
+    { href: 'datenschutz.html',                      de: 'Datenschutz', en: 'Privacy',  match: 'datenschutz' },
+    { href: 'agb.html',                              de: 'AGB',         en: 'Terms',    match: 'agb' },
+  ];
 
   const langToggle = `
     <div class="lang-toggle" role="group" aria-label="Sprache / Language">
@@ -30,14 +42,22 @@
     </div>`;
 
   const linksHTML = () => NAV_LINKS.map(l => {
-    const active = l.match && page === l.match ? ' class="active"' : '';
+    const active = l.match && page === l.match ? ' class="active" aria-current="page"' : '';
     return `<a href="${l.href}"${active} data-en="${l.en}">${l.de}</a>`;
   }).join('');
+
+  const footerLinksHTML = () => FOOTER_LINKS.map(l => {
+    const active = l.match && page === l.match ? ' aria-current="page"' : '';
+    const enAttr = l.en ? ` data-en="${l.en}"` : '';
+    return `<a href="${l.href}"${active}${enAttr}>${l.de}</a>`;
+  }).join('\n            ');
+
+  const brandCurrent = page === 'index' ? ' aria-current="page"' : '';
 
   const HEADER = `
     <header class="nav">
       <div class="wrap nav-inner">
-        <a class="brand" href="index.html" aria-label="Bytewerk Studio — Startseite" data-en-aria="Bytewerk Studio — Home">
+        <a class="brand" href="index.html"${brandCurrent} aria-label="Bytewerk Studio — Startseite" data-en-aria="Bytewerk Studio — Home">
           ${LOGO}
           <span class="brand-name">Bytewerk <span>Studio</span></span>
         </a>
@@ -47,7 +67,7 @@
           </nav>
           <span class="nav-sep" aria-hidden="true"></span>
           ${langToggle}
-          <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" data-en-aria="Open menu">
+          <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu" data-en-aria="Open menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <line x1="5" y1="9.5" x2="19" y2="9.5"/>
               <line x1="5" y1="14.5" x2="19" y2="14.5"/>
@@ -56,13 +76,13 @@
         </div>
       </div>
     </header>
-    <div class="mobile-menu" id="mobile-menu" aria-label="Mobiles Menü" data-en-aria="Mobile menu">
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobiles Menü" data-en-aria="Mobile menu" aria-hidden="true" inert>
       ${linksHTML()}
       <div class="mobile-menu-foot">
         <a class="footer-mail" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
         ${langToggle}
       </div>
-    </div>`;
+    </nav>`;
 
   const FOOTER = `
     <footer class="footer">
@@ -77,14 +97,7 @@
         <div class="footer-row footer-row--bottom">
           <span>© <span data-year>2026</span> Bytewerk Studio · Ludwigshafen am Rhein</span>
           <nav class="footer-links" aria-label="Footer-Navigation" data-en-aria="Footer navigation">
-            <a href="softwareentwicklung-ludwigshafen.html" data-en="Services">Leistungen</a>
-            <a href="arbeiten.html" data-en="Work">Arbeiten</a>
-            <a href="shop.html">Shop</a>
-            <a href="studio.html">Studio</a>
-            <a href="kontakt.html" data-en="Contact">Kontakt</a>
-            <a href="impressum.html" data-en="Imprint">Impressum</a>
-            <a href="datenschutz.html" data-en="Privacy">Datenschutz</a>
-            <a href="agb.html" data-en="Terms">AGB</a>
+            ${footerLinksHTML()}
           </nav>
         </div>
       </div>
@@ -114,9 +127,28 @@
     document.documentElement.lang = lang;
     writeStore(LANG_KEY, lang);
 
+    if (document.documentElement.dataset.enTitle !== undefined) {
+      if (document.documentElement.dataset.deTitle === undefined) {
+        document.documentElement.dataset.deTitle = document.title;
+      }
+      document.title = (lang === 'en')
+        ? document.documentElement.dataset.enTitle
+        : document.documentElement.dataset.deTitle;
+    }
+
     document.querySelectorAll('[data-en]').forEach(el => {
-      if (el.dataset.de === undefined) el.dataset.de = el.innerHTML;
-      el.innerHTML = (lang === 'en') ? el.dataset.en : el.dataset.de;
+      const useText = el.tagName === 'OPTION' || el.tagName === 'TITLE';
+      if (el.dataset.de === undefined) {
+        el.dataset.de = useText ? el.textContent : el.innerHTML;
+      }
+      const next = (lang === 'en') ? el.dataset.en : el.dataset.de;
+      if (el.tagName === 'TITLE') {
+        document.title = next;
+      } else if (useText) {
+        el.textContent = next;
+      } else {
+        el.innerHTML = next;
+      }
     });
     document.querySelectorAll('[data-en-ph]').forEach(el => {
       if (el.dataset.dePh === undefined) el.dataset.dePh = el.getAttribute('placeholder') || '';
@@ -125,6 +157,10 @@
     document.querySelectorAll('[data-en-aria]').forEach(el => {
       if (el.dataset.deAria === undefined) el.dataset.deAria = el.getAttribute('aria-label') || '';
       el.setAttribute('aria-label', (lang === 'en') ? el.dataset.enAria : el.dataset.deAria);
+    });
+    document.querySelectorAll('[data-en-alt]').forEach(el => {
+      if (el.dataset.deAlt === undefined) el.dataset.deAlt = el.getAttribute('alt') || '';
+      el.setAttribute('alt', (lang === 'en') ? el.dataset.enAlt : el.dataset.deAlt);
     });
     document.querySelectorAll('[data-lang-btn]').forEach(b => {
       b.classList.toggle('active', b.dataset.langBtn === lang);

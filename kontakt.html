@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Kontakt — Bytewerk Studio</title>
+<title data-en="Contact — Bytewerk Studio">Kontakt — Bytewerk Studio</title>
 <meta name="description" content="Kontakt zu Bytewerk Studio in Ludwigshafen am Rhein.">
 <link rel="canonical" href="https://bytewerkstudio.com/kontakt.html">
 <meta property="og:type" content="website">
@@ -17,6 +17,7 @@
 <meta property="og:image" content="https://bytewerkstudio.com/media/hero-abstract.jpg">
 <meta property="og:site_name" content="Bytewerk Studio">
 <meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +30,7 @@
 <div data-include="header"></div>
 
 <main id="main" class="wrap contact-grid">
-  <aside class="contact-aside reveal">
+  <div class="contact-aside reveal">
     <div>
       <span class="eyebrow" data-en="Contact">Kontakt</span>
       <h1 data-en="Get in touch.">Kurz schreiben.</h1>
@@ -40,10 +41,10 @@
 
     <div class="contact-meta">
       <div class="ci-block">
-        <div class="k">E-Mail</div>
+        <div class="k" data-en="Email">E-Mail</div>
         <div class="ci-row">
           <a class="v" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
-          <button type="button" class="copy-btn" data-copy="Haqmalh@icloud.com" data-en="Copy">Kopieren</button>
+          <button type="button" class="copy-btn" data-copy="Haqmalh@icloud.com" data-en="Copy" aria-label="E-Mail-Adresse kopieren" data-en-aria="Copy email address">Kopieren</button>
         </div>
       </div>
       <div class="ci-block">
@@ -55,50 +56,50 @@
         <div class="v">Software · Web · Apps · IT</div>
       </div>
     </div>
-  </aside>
+  </div>
 
-  <section class="form-panel reveal">
+  <section class="form-panel reveal" aria-label="Projektanfrage" data-en-aria="Project inquiry">
     <form id="contact-form" novalidate>
       <div class="form-success" id="form-success" role="status" aria-live="polite">
-        <h3 data-en="Ready to send">Bereit zum Senden</h3>
+        <h2 data-en="Ready to send">Bereit zum Senden</h2>
         <p data-en="Your mail program opens with the prepared message.">Dein Mailprogramm öffnet sich mit der vorbereiteten Nachricht.</p>
-        <a class="btn btn-primary btn-sm" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+        <a class="btn btn-primary btn-sm" id="form-mailto" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
       </div>
 
       <div class="form-grid">
         <div class="field">
-          <label for="name" data-en="Name <span class=&quot;req&quot;>*</span>">Name <span class="req">*</span></label>
-          <input id="name" name="name" autocomplete="name" required>
-          <span class="err" data-en="Please enter your name.">Bitte Namen eintragen.</span>
+          <label for="name" data-en="Name <span class=&quot;req&quot; aria-hidden=&quot;true&quot;>*</span>">Name <span class="req" aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+          <span class="err" id="err-name" data-en="Please enter your name.">Bitte Namen eintragen.</span>
         </div>
         <div class="field">
-          <label for="email" data-en="E-Mail <span class=&quot;req&quot;>*</span>">E-Mail <span class="req">*</span></label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <span class="err" data-en="Please enter a valid email.">Bitte gültige E-Mail eintragen.</span>
+          <label for="email" data-en="Email <span class=&quot;req&quot; aria-hidden=&quot;true&quot;>*</span>">E-Mail <span class="req" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">
+          <span class="err" id="err-email" data-en="Please enter a valid email address.">Bitte gültige E-Mail-Adresse eintragen.</span>
         </div>
         <div class="field">
           <label for="type" data-en="Topic">Bereich</label>
           <select id="type" name="type">
-            <option>Softwareentwicklung</option>
-            <option>Web-Entwicklung</option>
-            <option>App-Entwicklung</option>
-            <option>Digitales Produkt</option>
-            <option>IT &amp; Betrieb</option>
+            <option data-en="Software development">Softwareentwicklung</option>
+            <option data-en="Web development">Web-Entwicklung</option>
+            <option data-en="App development">App-Entwicklung</option>
+            <option data-en="Digital product">Digitales Produkt</option>
+            <option data-en="IT &amp; operations">IT &amp; Betrieb</option>
           </select>
         </div>
         <div class="field">
           <label for="budget" data-en="Budget">Rahmen</label>
           <select id="budget" name="budget">
-            <option>Noch offen</option>
-            <option>bis 2.500 €</option>
-            <option>2.500 – 10.000 €</option>
-            <option>10.000+ €</option>
+            <option data-en="Not set yet">Noch offen</option>
+            <option data-en="Up to €2,500">bis 2.500 €</option>
+            <option data-en="€2,500 – €10,000">2.500 – 10.000 €</option>
+            <option data-en="€10,000+">10.000+ €</option>
           </select>
         </div>
         <div class="field full">
-          <label for="message" data-en="Message <span class=&quot;req&quot;>*</span>">Nachricht <span class="req">*</span></label>
-          <textarea id="message" name="message" required data-en-ph="What should be built, and roughly by when?" placeholder="Worum geht es und bis wann ungefähr?"></textarea>
-          <span class="err" data-en="Please write a short message.">Bitte kurz beschreiben.</span>
+          <label for="message" data-en="Message <span class=&quot;req&quot; aria-hidden=&quot;true&quot;>*</span>">Nachricht <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required aria-describedby="err-message" data-en-ph="What should be built, and roughly by when?" placeholder="Worum geht es und bis wann ungefähr?"></textarea>
+          <span class="err" id="err-message" data-en="Please write a short message.">Bitte kurz beschreiben.</span>
         </div>
       </div>
 
