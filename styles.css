@@ -56,6 +56,7 @@ main { flex: 1 0 auto; }
 [id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
 
 img, svg { display: block; max-width: 100%; }
+img { height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
@@ -688,21 +689,23 @@ body.home-screen .nav {
 
 /* ---------- Studio Wide Architectural Strip ---------- */
 .studio-strip {
+  position: relative;
   margin-top: clamp(32px, 4.5vw, 52px);
   width: 100%;
-  aspect-ratio: 24 / 8;
-  max-height: 300px;
+  aspect-ratio: 21 / 9;
+  max-height: 400px;
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(10, 10, 10, 0.08);
   background: var(--bg-plate);
+  box-shadow: 0 18px 44px rgba(10, 10, 10, 0.05);
 }
 
 .studio-strip img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 42%;
+  object-position: 58% 45%;
 }
 
 /* ---------- Swiss Typographic Ledger (2-col) ---------- */
@@ -1056,13 +1059,27 @@ body.home-screen .nav {
 }
 
 .prod-stage img {
-  max-height: 76px;
+  height: 76px;
   max-width: 140px;
   width: auto;
-  height: auto;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 14px;
+  filter: drop-shadow(0 6px 14px rgba(10, 10, 10, 0.07));
   transition: transform 0.35s var(--ease);
+}
+
+.prod-stage img[src$="lernreich-logo.png"] {
+  height: 82px;
+}
+
+.prod-stage img[src$="pruefungs-countdown-logo.png"] {
+  height: 90px;
+}
+
+.prod-stage img[src$="lumaweek-icon.svg"] {
+  height: 100px;
+  border-radius: 0;
+  clip-path: inset(12.89% round 19.2%);
 }
 
 .prod-card:hover .prod-stage img { transform: scale(1.04); }
@@ -1151,24 +1168,86 @@ body.home-screen .nav {
 
 .case-item {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
   gap: clamp(28px, 5vw, 68px);
   align-items: center;
+}
+
+.case-item--flip {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
 }
 
 .case-item--flip .case-media { order: 2; }
 
 .case-media {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(10, 10, 10, 0.12);
+  border-radius: 8px;
   overflow: hidden;
-  background: var(--bg-plate);
+  background: #0d1117;
+  box-shadow:
+    0 18px 44px rgba(10, 10, 10, 0.08),
+    0 2px 8px rgba(10, 10, 10, 0.04);
+  transition:
+    border-color 0.28s var(--ease),
+    box-shadow 0.32s var(--ease),
+    transform 0.32s var(--ease);
+}
+
+.case-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.case-media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.case-media-link:focus-visible {
+  outline: none;
+}
+
+.case-media:has(.case-media-link:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.case-media:hover {
+  border-color: rgba(10, 10, 10, 0.24);
+  transform: translateY(-2px);
+  box-shadow:
+    0 24px 56px rgba(10, 10, 10, 0.12),
+    0 4px 12px rgba(10, 10, 10, 0.05);
 }
 
 .case-media img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
+  object-position: center top;
+  transition: transform 0.55s var(--ease);
+}
+
+.case-media img[src$="keyforge-vault-dashboard.png"],
+.pd-stage--photo img[src$="keyforge-vault-dashboard.png"] {
+  object-position: left top;
+}
+
+.case-media img[src$="mastil-start-bg.jpg"],
+.pd-stage--photo img[src$="mastil-start-bg.jpg"] {
+  object-position: center center;
+}
+
+.case-media:hover img,
+.case-media:has(.case-media-link:focus-visible) img {
+  transform: scale(1.018);
 }
 
 .case-body {
@@ -1232,8 +1311,9 @@ body.home-screen .nav {
 }
 
 .pd-stage {
+  position: relative;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 8px;
   background: var(--bg-subtle);
   aspect-ratio: 4 / 3;
   display: flex;
@@ -1244,18 +1324,45 @@ body.home-screen .nav {
 }
 
 .pd-stage img {
-  max-height: 164px;
+  height: 164px;
   max-width: 76%;
   width: auto;
-  height: auto;
   object-fit: contain;
-  border-radius: 14px;
+  border-radius: 28px;
+  filter: drop-shadow(0 12px 26px rgba(10, 10, 10, 0.08));
+}
+
+.pd-stage img[src$="lernreich-logo.png"] {
+  height: 178px;
+}
+
+.pd-stage img[src$="pruefungs-countdown-logo.png"] {
+  height: 196px;
+}
+
+.pd-stage img[src$="lumaweek-icon.svg"] {
+  height: 214px;
+  border-radius: 0;
+  clip-path: inset(12.89% round 19.2%);
 }
 
 .pd-stage--photo {
   padding: 0;
   aspect-ratio: 16 / 10;
-  background: var(--bg-plate);
+  background: #0d1117;
+  border-color: rgba(10, 10, 10, 0.12);
+  box-shadow:
+    0 18px 44px rgba(10, 10, 10, 0.08),
+    0 2px 8px rgba(10, 10, 10, 0.04);
+}
+
+.pd-stage--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .pd-stage--photo img {
@@ -1264,7 +1371,9 @@ body.home-screen .nav {
   max-height: none;
   max-width: none;
   object-fit: cover;
+  object-position: center top;
   border-radius: 0;
+  filter: none;
 }
 
 .pd-caption {
@@ -1858,6 +1967,7 @@ body.home-screen .nav {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .home-title, .home-actions, .home-stage { animation: none; }
+  .case-media:hover, .case-media:hover img { transform: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
@@ -1885,6 +1995,7 @@ body.home-screen .nav {
   .home-stage { flex: 1 1 auto; height: auto; max-height: none; }
   .ledger-layout,
   .case-item,
+  .case-item--flip,
   .pd-grid,
   .contact-grid,
   .legal-grid,
@@ -1892,6 +2003,8 @@ body.home-screen .nav {
 
   .studio-strip { aspect-ratio: 16 / 9; }
   .sort-group { max-width: 100%; overflow-x: auto; }
+  .shop-search kbd { display: none; }
+  .form-panel { border-top: 0; padding-top: 0; }
 
   body.home-screen .nav { height: 64px; }
   body.home-screen .mobile-menu { top: 64px; }
@@ -1905,6 +2018,25 @@ body.home-screen .nav {
 
   .case-item--flip .case-media { order: 0; }
   .pd-visual, .legal-toc { position: static; }
+
+  .pd-stage:not(.pd-stage--photo) {
+    aspect-ratio: 16 / 10;
+    padding: 20px;
+  }
+  .pd-stage:not(.pd-stage--photo) img {
+    height: 120px;
+    border-radius: 22px;
+  }
+  .pd-stage:not(.pd-stage--photo) img[src$="lernreich-logo.png"] {
+    height: 132px;
+  }
+  .pd-stage:not(.pd-stage--photo) img[src$="pruefungs-countdown-logo.png"] {
+    height: 144px;
+  }
+  .pd-stage:not(.pd-stage--photo) img[src$="lumaweek-icon.svg"] {
+    height: 158px;
+    border-radius: 0;
+  }
 
   .legal-toc {
     flex-direction: row;
@@ -1933,24 +2065,42 @@ body.home-screen .nav {
 
   .reg-link {
     grid-template-columns: 28px minmax(0, 1fr) auto;
-    gap: 6px 12px;
+    gap: 4px 12px;
   }
   .reg-link--compact {
     grid-template-columns: 28px minmax(0, 1fr) 20px;
   }
+  .reg-no {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .reg-name {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .reg-price {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+  }
   .reg-sub {
     grid-column: 2 / 4;
+    grid-row: 2;
     font-size: 13px;
   }
   .reg-arrow { display: none; }
-  .reg-link--compact .reg-arrow { display: block; }
+  .reg-link--compact .reg-arrow {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+  }
 }
 
 @media (max-width: 600px) {
   .shop-grid,
-  .form-grid,
-  .facts-list { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
 
+  .facts-list { gap: 12px; }
   .shop-count { margin-left: 0; width: 100%; }
   .spec-row { grid-template-columns: 1fr; gap: 4px; }
 }
@@ -1960,4 +2110,8 @@ body.home-screen .nav {
     padding: 0 10px;
     font-size: 12px;
   }
+}
+
+@media (max-width: 359px) {
+  .facts-list { grid-template-columns: 1fr; }
 }
