@@ -68,13 +68,14 @@
       <label class="shop-search" for="shop-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
         <input id="shop-search" type="search" autocomplete="off" placeholder="Suchen …" data-en-ph="Search …" aria-label="Produkte suchen" data-en-aria="Search products">
+        <kbd aria-hidden="true">/</kbd>
       </label>
-      <select class="shop-sort" id="shop-sort" aria-label="Sortierung" data-en-aria="Sort order">
-        <option value="featured" data-en="Recommended">Empfohlen</option>
-        <option value="name" data-en="Name A–Z">Name A–Z</option>
-        <option value="price-asc" data-en="Price: low to high">Preis: aufsteigend</option>
-        <option value="price-desc" data-en="Price: high to low">Preis: absteigend</option>
-      </select>
+      <div class="sort-group" role="group" aria-label="Sortierung" data-en-aria="Sort order">
+        <button type="button" class="sort-btn active" aria-pressed="true" data-shop-sort="featured" data-en="Featured">Empfohlen</button>
+        <button type="button" class="sort-btn" aria-pressed="false" data-shop-sort="name">A–Z</button>
+        <button type="button" class="sort-btn" aria-pressed="false" data-shop-sort="price-asc" data-en="Price ↑">Preis ↑</button>
+        <button type="button" class="sort-btn" aria-pressed="false" data-shop-sort="price-desc" data-en="Price ↓">Preis ↓</button>
+      </div>
       <span class="shop-count" id="shop-count" aria-live="polite">11 von 11 Produkten</span>
     </div>
 

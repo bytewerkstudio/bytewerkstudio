@@ -1,7 +1,7 @@
 /* ============================================================
    BYTEWERK STUDIO — main.js
-   Minimal interactions: sticky nav, mobile menu, scroll reveal,
-   shop & work filters, contact form, toasts and footer year.
+   Sticky nav, mobile menu, subtle dual-plane depth on home,
+   scroll reveal, shop & work filters, copy-to-clipboard, forms.
    ============================================================ */
 
 /* ---------- Sticky nav border ---------- */
@@ -35,6 +35,44 @@
   });
 })();
 
+/* ---------- Subtle dual-plane optical depth (index.html, desktop fine pointer) ---------- */
+(function () {
+  const body = document.body;
+  if (!body || !body.classList.contains('home-screen')) return;
+  if (!window.matchMedia) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+
+  function step() {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    body.style.setProperty('--px', cx.toFixed(2) + 'px');
+    body.style.setProperty('--py', cy.toFixed(2) + 'px');
+    if (Math.abs(tx - cx) > 0.04 || Math.abs(ty - cy) > 0.04) {
+      raf = requestAnimationFrame(step);
+    } else {
+      raf = 0;
+    }
+  }
+
+  function nudge(x, y) {
+    tx = x;
+    ty = y;
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    const nx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+    const ny = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+    nudge(nx * 9, ny * 6);
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', () => nudge(0, 0), { passive: true });
+  window.addEventListener('blur', () => nudge(0, 0));
+})();
+
 /* ---------- Subtle scroll reveal ---------- */
 (function () {
   const els = document.querySelectorAll('.reveal');
@@ -59,7 +97,7 @@
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+  }, { threshold: 0, rootMargin: '120px 0px 120px 0px' });
 
   els.forEach(el => io.observe(el));
 
@@ -68,7 +106,7 @@
     els.forEach(el => {
       if (el.dataset.shown) return;
       const r = el.getBoundingClientRect();
-      if (r.top < vh * 0.98 && r.bottom > 0) {
+      if (r.top < vh + 120 && r.bottom > -120) {
         show(el);
         io.unobserve(el);
       }
@@ -76,25 +114,28 @@
   };
 
   requestAnimationFrame(revealVisible);
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  window.addEventListener('hashchange', revealVisible);
   window.addEventListener('load', revealVisible);
-  setTimeout(revealVisible, 300);
+  setTimeout(revealVisible, 250);
 })();
 
-/* ---------- Shop filter, search & sort (shop.html) ---------- */
+/* ---------- Shop filter, search & segmented sort (shop.html) ---------- */
 (function () {
   const grid = document.getElementById('shop-grid');
   if (!grid) return;
 
   const cards = [...grid.querySelectorAll('.prod-card')];
   const chips = [...document.querySelectorAll('[data-shop-filter]')];
+  const sortBtns = [...document.querySelectorAll('[data-shop-sort]')];
   const searchInput = document.getElementById('shop-search');
-  const sortSelect = document.getElementById('shop-sort');
   const countEl = document.getElementById('shop-count');
   const emptyEl = document.getElementById('shop-empty');
 
   cards.forEach((card, i) => { card.dataset.order = String(i); });
 
   let activeFilter = 'all';
+  let activeSort = 'featured';
 
   function updateCount(visible) {
     if (!countEl) return;
@@ -107,16 +148,15 @@
 
   function apply() {
     const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-    const sortVal = sortSelect ? sortSelect.value : 'featured';
 
     const sorted = [...cards].sort((a, b) => {
-      if (sortVal === 'name') {
+      if (activeSort === 'name') {
         return (a.dataset.name || '').localeCompare(b.dataset.name || '', 'de');
       }
-      if (sortVal === 'price-asc') {
+      if (activeSort === 'price-asc') {
         return Number(a.dataset.price || 0) - Number(b.dataset.price || 0);
       }
-      if (sortVal === 'price-desc') {
+      if (activeSort === 'price-desc') {
         return Number(b.dataset.price || 0) - Number(a.dataset.price || 0);
       }
       return Number(a.dataset.order || 0) - Number(b.dataset.order || 0);
@@ -151,10 +191,36 @@
     });
   });
 
-  if (searchInput) searchInput.addEventListener('input', apply);
-  if (sortSelect) sortSelect.addEventListener('change', apply);
-  document.addEventListener('bw:lang', apply);
+  sortBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeSort = btn.dataset.shopSort || 'featured';
+      sortBtns.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
+      });
+      apply();
+    });
+  });
 
+  if (searchInput) {
+    searchInput.addEventListener('input', apply);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        if (searchInput.value) {
+          searchInput.value = '';
+          apply();
+        } else {
+          searchInput.blur();
+        }
+      }
+    });
+  }
+
+  document.addEventListener('bw:lang', apply);
   apply();
 })();
 
@@ -231,17 +297,41 @@
   });
 })();
 
-/* ---------- Action toast on product pages ---------- */
+/* ---------- Toast helper & copy-to-clipboard ---------- */
 (function () {
   const toast = document.getElementById('toast');
-  if (!toast) return;
-  const triggers = document.querySelectorAll('[data-toast-trigger]');
   let timer;
-  triggers.forEach(el => {
-    el.addEventListener('click', () => {
-      toast.classList.add('show');
-      clearTimeout(timer);
-      timer = setTimeout(() => toast.classList.remove('show'), 2600);
+
+  function showToast(msg) {
+    if (!toast) return;
+    if (msg) toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  document.querySelectorAll('[data-toast-trigger]').forEach(el => {
+    el.addEventListener('click', () => showToast());
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.copy || '';
+      if (!value) return;
+      const isEn = document.documentElement.lang === 'en';
+      const msg = isEn ? 'Email copied.' : 'E-Mail kopiert.';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(() => showToast(msg)).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg); } catch (_) {}
+        document.body.removeChild(ta);
+      }
     });
   });
 })();

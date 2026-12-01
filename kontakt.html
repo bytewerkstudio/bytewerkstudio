@@ -41,7 +41,10 @@
     <div class="contact-meta">
       <div class="ci-block">
         <div class="k">E-Mail</div>
-        <a class="v" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+        <div class="ci-row">
+          <a class="v" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+          <button type="button" class="copy-btn" data-copy="Haqmalh@icloud.com" data-en="Copy">Kopieren</button>
+        </div>
       </div>
       <div class="ci-block">
         <div class="k" data-en="Location">Standort</div>
@@ -108,6 +111,7 @@
 </main>
 
 <div data-include="footer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="components.js"></script>
 <script src="main.js"></script>
