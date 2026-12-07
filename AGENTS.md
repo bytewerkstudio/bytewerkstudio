@@ -29,11 +29,12 @@ Statische Website für bytewerkstudio.com. GitHub Pages veröffentlicht direkt a
 - `main` wird direkt veröffentlicht, deshalb keinen Force-Push und keine
   ungeprüften Sammel-Commits.
 
-## Aktuelle Schichten (Swiss Minimal)
+## Aktuelle Schichten (Swiss Minimal + Liquid Glass)
 
 | Datei | Zweck |
 |---|---|
-| `styles.css` | Einziges Stylesheet — Schweizer Minimalismus (`#ffffff`, `#0a0a0a`, 1px-Raster) |
-| `components.js` | Gemeinsamer Header, Footer und DE/EN-Sprachumschaltung |
+| `styles.css` | Einziges Stylesheet — Schweizer Minimalismus & Liquid Glass (`#ffffff`, `#0a0a0a`, optische Glasflächen) |
+| `components.js` | Gemeinsamer Floating-Glass-Header (inkl. Developer), Footer und DE/EN-Sprachumschaltung |
 | `main.js` | Mobiles Menü, Scroll-Reveal, Shop-/Arbeiten-Filter, Kontaktformular, Toasts |
+| `developer.js` | Lokale Developer-Werkzeuge (Web Crypto, CSP, JSON/UUID), Code-Copy & offenes Board ohne Login |
 | `logo.svg` | Monochromes Marken-Icon |

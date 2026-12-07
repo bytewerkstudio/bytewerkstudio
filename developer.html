@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{var L=localStorage.getItem('bw-lang');if(L==='de'||L==='en')document.documentElement.lang=L;}catch(_){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title data-en="Developer — Bytewerk Studio">Developer — Bytewerk Studio</title>
+<meta name="description" content="Offener Developer-Bereich von Bytewerk Studio: lokale Browser-Werkzeuge, Code-Bausteine, offenes Board und Stack-Architektur — sofort nutzbar ohne Anmeldung.">
+<link rel="canonical" href="https://bytewerkstudio.com/developer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Developer — Bytewerk Studio">
+<meta property="og:description" content="Lokale Entwickler-Werkzeuge, Code-Bausteine und offenes Board — direkt im Browser ohne Konto.">
+<meta property="og:url" content="https://bytewerkstudio.com/developer.html">
+<meta property="og:image" content="https://bytewerkstudio.com/media/hero-abstract.jpg">
+<meta property="og:site_name" content="Bytewerk Studio">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Developer — Bytewerk Studio",
+  "url": "https://bytewerkstudio.com/developer.html",
+  "description": "Offener Developer-Bereich von Bytewerk Studio mit lokalen Browser-Werkzeugen, Code-Bausteinen und offenem Board ohne Anmeldung.",
+  "inLanguage": "de-DE"
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt springen</a>
+<div data-include="header"></div>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumb reveal" aria-label="Breadcrumb"><a href="index.html" data-en="Home">Start</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Developer</span></nav>
+    <div class="dev-badge reveal">
+      <span class="dev-dot" aria-hidden="true"></span>
+      <span data-en="No sign-in · Runs locally in your browser">Kein Konto · Läuft lokal im Browser</span>
+    </div>
+    <h1 class="display reveal">Developer.</h1>
+    <p class="lead reveal" data-en="Tools, code building blocks, and an open board from our own stack — ready to use immediately, with zero login or tracking.">
+      Werkzeuge, Code-Bausteine und ein offenes Board aus unserem eigenen Stack — sofort nutzbar, ohne Anmeldung und ohne Tracking.
+    </p>
+    <nav class="dev-jumps reveal" aria-label="Bereiche" data-en-aria="Sections">
+      <a href="#werkzeuge" data-en="Tools">Werkzeuge</a>
+      <a href="#bausteine" data-en="Code snippets">Code-Bausteine</a>
+      <a href="#board" data-en="Open board">Offenes Board</a>
+      <a href="#architektur" data-en="Architecture">Architektur</a>
+      <a href="#verlauf" data-en="Changelog">Verlauf</a>
+    </nav>
+  </div>
+</section>
+
+<!-- 01: Local Browser Tools -->
+<section class="sec" id="werkzeuge">
+  <div class="wrap">
+    <div class="sec-head-row reveal">
+      <div>
+        <span class="eyebrow" data-en="01 · Local tools">01 · Lokale Werkzeuge</span>
+        <h2 class="dev-sec-title" data-en="Zero backend. Runs on Web Crypto.">Kein Server. Läuft direkt im Browser.</h2>
+        <p class="dev-sec-sub" data-en="Nothing leaves your device — every password, CSP rule, JSON document, and UUID is computed locally.">
+          Nichts verlässt dein Gerät — Passwörter, CSP-Header, JSON und UUIDs werden vollständig lokal berechnet.
+        </p>
+      </div>
+    </div>
+
+    <div class="dev-tabs reveal" role="tablist" aria-label="Entwickler-Werkzeuge" data-en-aria="Developer tools">
+      <button type="button" class="dev-tab" role="tab" id="tool-tab-pass" aria-controls="tool-panel-pass" aria-selected="true" data-dev-tab="tool" data-en="Password &amp; Entropy">Passwort &amp; Entropie</button>
+      <button type="button" class="dev-tab" role="tab" id="tool-tab-csp" aria-controls="tool-panel-csp" aria-selected="false" tabindex="-1" data-dev-tab="tool" data-en="CSP Builder">CSP-Builder</button>
+      <button type="button" class="dev-tab" role="tab" id="tool-tab-json" aria-controls="tool-panel-json" aria-selected="false" tabindex="-1" data-dev-tab="tool">JSON &amp; UUID</button>
+    </div>
+
+    <!-- Tool Panel 1: Password & Entropy -->
+    <div class="dev-card reveal" id="tool-panel-pass" role="tabpanel" aria-labelledby="tool-tab-pass">
+      <div class="dev-tool-grid">
+        <div>
+          <div class="dev-output-box">
+            <code class="dev-output-code" id="dev-pw-out" aria-live="polite">—</code>
+            <button type="button" class="dev-copy-dark" id="dev-pw-copy" data-en="Copy">Kopieren</button>
+          </div>
+          <div class="dev-meter-row">
+            <span id="dev-pw-bits">—</span>
+            <span id="dev-pw-grade">—</span>
+          </div>
+          <div class="dev-meter" aria-hidden="true"><div class="dev-meter-bar" id="dev-pw-bar"></div></div>
+          <div class="dev-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="dev-pw-gen" data-en="Regenerate">Neu erzeugen</button>
+            <a class="text-link text-link--muted" href="keyforge-vault.html"><span data-en="Offline vault: KeyForge Vault">Offline-Tresor: KeyForge Vault</span> <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div>
+          <div class="dev-range-row">
+            <label for="dev-pw-len" data-en="Length">Länge</label>
+            <output for="dev-pw-len" id="dev-pw-len-val">24</output>
+          </div>
+          <input class="dev-range" id="dev-pw-len" type="range" min="12" max="48" value="24">
+          <div class="dev-checks">
+            <label class="dev-check"><input type="checkbox" id="dev-pw-upper" checked><span data-en="Uppercase (A–Z)">Großbuchstaben (A–Z)</span></label>
+            <label class="dev-check"><input type="checkbox" id="dev-pw-lower" checked><span data-en="Lowercase (a–z)">Kleinbuchstaben (a–z)</span></label>
+            <label class="dev-check"><input type="checkbox" id="dev-pw-digits" checked><span data-en="Digits (0–9)">Ziffern (0–9)</span></label>
+            <label class="dev-check"><input type="checkbox" id="dev-pw-symbols" checked><span data-en="Symbols (!@#$…)">Symbole (!@#$…)</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool Panel 2: CSP Builder -->
+    <div class="dev-card" id="tool-panel-csp" role="tabpanel" aria-labelledby="tool-tab-csp" hidden>
+      <div class="dev-tool-grid">
+        <div>
+          <pre class="dev-output-pre" id="dev-csp-out" aria-live="polite"></pre>
+          <div class="dev-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="dev-csp-copy-meta" data-en="Copy meta tag">Meta-Tag kopieren</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="dev-csp-copy-raw" data-en="Copy policy value">Nur Richtlinie kopieren</button>
+          </div>
+        </div>
+        <div>
+          <p class="dev-sec-sub dev-sec-sub--tight" data-en="Toggle directives for static websites without third-party scripts:">Direktiven für statische Websites ohne fremde Skripte zusammenstellen:</p>
+          <div class="dev-checks">
+            <label class="dev-check"><input type="checkbox" id="csp-fonts" checked><span>Google Fonts</span></label>
+            <label class="dev-check"><input type="checkbox" id="csp-inline-style" checked><span data-en="Inline styles">Inline-Styles</span></label>
+            <label class="dev-check"><input type="checkbox" id="csp-data-img" checked><span data-en="Data URI images">Data-URI-Bilder</span></label>
+            <label class="dev-check"><input type="checkbox" id="csp-mailto" checked><span data-en="mailto: forms">mailto:-Formulare</span></label>
+            <label class="dev-check"><input type="checkbox" id="csp-objects" checked><span>object-src 'none'</span></label>
+            <label class="dev-check"><input type="checkbox" id="csp-upgrade" checked><span>upgrade-insecure</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool Panel 3: JSON & UUID -->
+    <div class="dev-card" id="tool-panel-json" role="tabpanel" aria-labelledby="tool-tab-json" hidden>
+      <div class="dev-tool-grid">
+        <div>
+          <label class="eyebrow dev-label" for="dev-json-in" data-en="JSON Formatter &amp; Validator">JSON-Formatter &amp; Prüfer</label>
+          <textarea class="dev-textarea" id="dev-json-in" spellcheck="false" aria-label="JSON Eingabe" data-en-aria="JSON input">{"studio":"Bytewerk Studio","mode":"offline-first","signInRequired":false}</textarea>
+          <p class="dev-status" id="dev-json-status" aria-live="polite"></p>
+          <div class="dev-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="dev-json-pretty" data-en="Format (2 spaces)">Formatieren</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="dev-json-min" data-en="Minify">Komprimieren</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="dev-json-copy" data-en="Copy">Kopieren</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow dev-label">UUID v4 (Web Crypto)</span>
+          <div class="dev-output-box">
+            <code class="dev-output-code" id="dev-uuid-out" aria-live="polite">—</code>
+            <button type="button" class="dev-copy-dark" id="dev-uuid-copy" data-en="Copy">Kopieren</button>
+          </div>
+          <div class="dev-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="dev-uuid-gen" data-en="New UUID">Neue UUID</button>
+          </div>
+          <p class="dev-code-note" data-en="Generated via crypto.randomUUID() with cryptographic fallback — ready for keys, fixtures, or local IDs.">
+            Erzeugt über crypto.randomUUID() mit Web-Crypto-Fallback — direkt für Keys, Testdaten oder lokale IDs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02: Copy-Ready Code Snippets -->
+<section class="sec" id="bausteine">
+  <div class="wrap">
+    <div class="sec-head-row reveal">
+      <div>
+        <span class="eyebrow" data-en="02 · Building blocks">02 · Code-Bausteine</span>
+        <h2 class="dev-sec-title" data-en="Copy directly from our stack.">Direkt aus unserem Stack kopieren.</h2>
+        <p class="dev-sec-sub" data-en="Small, dependency-free patterns we actually run in production on bytewerkstudio.com.">
+          Kleine, abhängigkeitsfreie Bausteine, die produktiv auf bytewerkstudio.com laufen.
+        </p>
+      </div>
+    </div>
+
+    <div class="dev-tabs reveal" role="tablist" aria-label="Code-Bausteine" data-en-aria="Code snippets">
+      <button type="button" class="dev-tab" role="tab" id="code-tab-glass" aria-controls="code-panel-glass" aria-selected="true" data-dev-tab="code">Liquid Glass CSS</button>
+      <button type="button" class="dev-tab" role="tab" id="code-tab-csp" aria-controls="code-panel-csp" aria-selected="false" tabindex="-1" data-dev-tab="code">CSP Header</button>
+      <button type="button" class="dev-tab" role="tab" id="code-tab-store" aria-controls="code-panel-store" aria-selected="false" tabindex="-1" data-dev-tab="code">Safe Storage</button>
+      <button type="button" class="dev-tab" role="tab" id="code-tab-trap" aria-controls="code-panel-trap" aria-selected="false" tabindex="-1" data-dev-tab="code">Focus Trap</button>
+    </div>
+
+    <div id="code-panel-glass" role="tabpanel" aria-labelledby="code-tab-glass" class="reveal">
+      <div class="dev-code-card">
+        <div class="dev-code-head">
+          <span class="dev-code-file">liquid-glass.css</span>
+          <button type="button" class="dev-copy-dark" data-code-copy="code-glass" data-en="Copy">Kopieren</button>
+        </div>
+        <pre class="dev-code-pre"><code id="code-glass">.glass-pill {
+  background: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  box-shadow:
+    0 12px 34px rgba(10, 10, 10, 0.06),
+    0 0 0 1px rgba(10, 10, 10, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(10, 10, 10, 0.045);
+}</code></pre>
+      </div>
+      <p class="dev-code-note" data-en="Optical edge refraction via dual outer ring + inner top highlight, keeping >= 5.5:1 contrast for dark ink.">
+        Optische Lichtkante über doppelten Außenring und innere Oberkante — bleibt für dunkle Schrift jederzeit über 5,5:1 Kontrast.
+      </p>
+    </div>
+
+    <div id="code-panel-csp" role="tabpanel" aria-labelledby="code-tab-csp" hidden>
+      <div class="dev-code-card">
+        <div class="dev-code-head">
+          <span class="dev-code-file">security-meta.html</span>
+          <button type="button" class="dev-copy-dark" data-code-copy="code-csp" data-en="Copy">Kopieren</button>
+        </div>
+        <pre class="dev-code-pre"><code id="code-csp">&lt;meta http-equiv="Content-Security-Policy"
+  content="default-src 'self';
+           script-src 'self';
+           style-src 'self' https://fonts.googleapis.com;
+           font-src https://fonts.gstatic.com;
+           img-src 'self' data:;
+           object-src 'none';
+           base-uri 'self';
+           form-action 'self' mailto:;
+           upgrade-insecure-requests"&gt;</code></pre>
+      </div>
+      <p class="dev-code-note" data-en="Blocks third-party scripts, embeds, and mixed content on static sites without needing custom server config.">
+        Blockiert fremde Skripte, Einbettungen und unsichere Inhalte auf statischen Seiten — ohne Server-Konfiguration.
+      </p>
+    </div>
+
+    <div id="code-panel-store" role="tabpanel" aria-labelledby="code-tab-store" hidden>
+      <div class="dev-code-card">
+        <div class="dev-code-head">
+          <span class="dev-code-file">safe-storage.js</span>
+          <button type="button" class="dev-copy-dark" data-code-copy="code-store" data-en="Copy">Kopieren</button>
+        </div>
+        <pre class="dev-code-pre"><code id="code-store">export function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+export function writeJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (_) {
+    return false;
+  }
+}</code></pre>
+      </div>
+      <p class="dev-code-note" data-en="Never crashes in private browsing, Safari ITP, or full-quota contexts.">
+        Fängt Privatmodus, blockierten Speicher und volle Quotas sauber ab, ohne den restlichen Code zu stoppen.
+      </p>
+    </div>
+
+    <div id="code-panel-trap" role="tabpanel" aria-labelledby="code-tab-trap" hidden>
+      <div class="dev-code-card">
+        <div class="dev-code-head">
+          <span class="dev-code-file">focus-trap.js</span>
+          <button type="button" class="dev-copy-dark" data-code-copy="code-trap" data-en="Copy">Kopieren</button>
+        </div>
+        <pre class="dev-code-pre"><code id="code-trap">const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+export function trapKeydown(event, container, onEscape) {
+  if (event.key === 'Escape') { event.preventDefault(); onEscape(); return; }
+  if (event.key !== 'Tab') return;
+  const nodes = [...container.querySelectorAll(FOCUSABLE)];
+  if (nodes.length &lt; 2) return;
+  const first = nodes[0], last = nodes[nodes.length - 1];
+  if (event.shiftKey &amp;&amp; document.activeElement === first) {
+    event.preventDefault(); last.focus();
+  } else if (!event.shiftKey &amp;&amp; document.activeElement === last) {
+    event.preventDefault(); first.focus();
+  }
+}</code></pre>
+      </div>
+      <p class="dev-code-note" data-en="Zero-dependency keyboard accessibility for drawers, sheets, and dialogs — pair with inert on the closed container.">
+        Abhängigkeitsfreie Tastaturführung für Menüs und Dialoge — am besten zusammen mit dem inert-Attribut.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 03: Open Board (Zero Login!) -->
+<section class="sec" id="board">
+  <div class="wrap">
+    <div class="sec-head-row reveal">
+      <div>
+        <span class="eyebrow" data-en="03 · Open board">03 · Offenes Board</span>
+        <h2 class="dev-sec-title" data-en="Read &amp; post without an account.">Lesen &amp; schreiben — ohne Anmeldung.</h2>
+        <p class="dev-sec-sub" data-en="Ask a question, leave a technical note, or reply directly. Stored locally in your browser — or send straight to Bytewerk via email.">
+          Frage stellen, Notiz festhalten oder direkt antworten. Wird lokal im Browser gespeichert — oder mit einem Klick direkt an Bytewerk gesendet.
+        </p>
+      </div>
+      <button type="button" class="btn btn-primary" id="dev-compose-toggle" aria-expanded="false" aria-controls="dev-compose" data-en="New post">Neuer Beitrag</button>
+    </div>
+
+    <div class="dev-card dev-compose" id="dev-compose" hidden>
+      <div class="dev-compose-head">
+        <h3 data-en="Post without signing in">Direkt ohne Anmeldung posten</h3>
+        <button type="button" class="copy-btn" id="dev-compose-close" data-en="Close">Schließen</button>
+      </div>
+      <form id="dev-board-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="dev-author" data-en="Name (optional)">Name (optional)</label>
+            <input id="dev-author" name="author" type="text" maxlength="48" placeholder="Gast" data-en-ph="Guest">
+          </div>
+          <div class="field">
+            <label for="dev-topic" data-en="Topic">Thema</label>
+            <select id="dev-topic" name="topic">
+              <option value="architecture" data-en="Architecture">Architektur</option>
+              <option value="security" data-en="Security">Sicherheit</option>
+              <option value="ui" data-en="CSS / UI">CSS / UI</option>
+              <option value="windows" data-en="Windows">Windows</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="dev-title"><span data-en="Title">Titel</span> <span class="req">*</span></label>
+            <input id="dev-title" name="title" type="text" maxlength="120" required placeholder="Worum geht es in einem Satz?" data-en-ph="What is it about in one line?">
+            <span class="err" data-en="Please enter a title.">Bitte einen Titel angeben.</span>
+          </div>
+          <div class="field full">
+            <label for="dev-body"><span data-en="Message">Beitrag</span> <span class="req">*</span></label>
+            <textarea id="dev-body" name="body" maxlength="2000" required placeholder="Kontext, Code-Frage oder Beobachtung …" data-en-ph="Context, code question, or observation…"></textarea>
+            <span class="err" data-en="Please write a short message.">Bitte einen kurzen Text schreiben.</span>
+          </div>
+        </div>
+        <div class="form-foot">
+          <p class="hint" data-en="No login, no account. Saved immediately in this browser; you can also forward it by email.">
+            Kein Login, kein Konto. Sofort lokal sichtbar; auf Wunsch direkt per E-Mail an Bytewerk sendbar.
+          </p>
+          <button type="submit" class="btn btn-primary" data-en="Publish now">Sofort veröffentlichen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="dev-board-bar reveal">
+      <div class="shop-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <input id="dev-search" type="search" autocomplete="off" placeholder="Beiträge durchsuchen …" data-en-ph="Search posts…" aria-label="Beiträge durchsuchen" data-en-aria="Search posts">
+      </div>
+      <div class="filter-row" role="group" aria-label="Themen filtern" data-en-aria="Filter topics">
+        <button type="button" class="chip active" data-dev-filter="all" aria-pressed="true" data-en="All">Alle</button>
+        <button type="button" class="chip" data-dev-filter="architecture" aria-pressed="false" data-en="Architecture">Architektur</button>
+        <button type="button" class="chip" data-dev-filter="security" aria-pressed="false" data-en="Security">Sicherheit</button>
+        <button type="button" class="chip" data-dev-filter="ui" aria-pressed="false">CSS / UI</button>
+        <button type="button" class="chip" data-dev-filter="windows" aria-pressed="false">Windows</button>
+      </div>
+    </div>
+
+    <div class="dev-thread-list reveal" id="dev-thread-list" aria-live="polite"></div>
+    <p class="dev-board-note" data-en="No account required. Your posts and replies stay saved in this browser and can be sent to Haqmalh@icloud.com with one click.">
+      Kein Konto nötig. Deine Beiträge und Antworten bleiben in diesem Browser gespeichert und lassen sich mit einem Klick an Haqmalh@icloud.com senden.
+    </p>
+  </div>
+</section>
+
+<!-- 04: Architecture & Security -->
+<section class="sec" id="architektur">
+  <div class="wrap ledger-layout">
+    <div class="ledger-side reveal">
+      <span class="eyebrow" data-en="04 · Stack &amp; security">04 · Architektur &amp; Sicherheit</span>
+      <h2 class="dev-sec-title" data-en="Small surface. Clear rules.">Kleine Fläche. Klare Regeln.</h2>
+      <p class="dev-sec-sub" data-en="How Bytewerk Studio builds websites and Windows software.">
+        Wie Bytewerk Studio Websites und Windows-Software baut.
+      </p>
+    </div>
+
+    <ol class="ledger-list reveal">
+      <li class="ledger-row">
+        <span class="ledger-num">01</span>
+        <span class="ledger-title" data-en="No login wall">Kein Anmeldezwang</span>
+        <span class="ledger-desc" data-en="Tools, documentation, snippets, and product info work directly — without registration, accounts, or paywalls.">Werkzeuge, Dokumentation, Code-Bausteine und Produktinfos funktionieren direkt — ohne Konto und ohne Registrierung.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-num">02</span>
+        <span class="ledger-title" data-en="Zero third-party scripts">Null Fremdskripte</span>
+        <span class="ledger-desc" data-en="No analytics, no ad pixels, no cookie banners. Only first-party HTML, CSS, and vanilla JavaScript.">Kein Tracking, keine Werbepixel, kein Cookie-Banner. Nur eigenes HTML, CSS und schlankes Vanilla-JavaScript.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-num">03</span>
+        <span class="ledger-title" data-en="Strict CSP">Strenge CSP</span>
+        <span class="ledger-desc" data-en="Every page ships a tight Content-Security-Policy, strict referrer headers, and DOM text-escaping by default.">Jede Seite liefert eine enge Content-Security-Policy, strikten Referrer-Header und sauberes DOM-Escaping.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-num">04</span>
+        <span class="ledger-title" data-en="Offline-first apps">Offline-First-Apps</span>
+        <span class="ledger-desc" data-en="Our Windows tools store vaults, plans, and PDFs locally on the user's machine — never in a mandatory cloud.">Unsere Windows-Apps speichern Tresore, Pläne und PDFs lokal auf dem eigenen Rechner — ohne Cloud-Zwang.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-num">05</span>
+        <span class="ledger-title" data-en="Accessible by default">WCAG 2.1 AA</span>
+        <span class="ledger-desc" data-en="Verified contrast, full keyboard navigation, semantic landmarks, and reduced-motion support across every viewport.">Geprüfter Kontrast, vollständige Tastaturbedienung, saubere Landmarks und Reduced-Motion auf allen Geräten.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-num">06</span>
+        <span class="ledger-title" data-en="Zero build bloat">Direktes Deployment</span>
+        <span class="ledger-desc" data-en="Static files deployed directly from main via GitHub Pages — inspectable, fast, and maintainable for years.">Statische Dateien direkt aus main über GitHub Pages — nachvollziehbar, schnell und langfristig wartbar.</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 05: Changelog -->
+<section class="sec" id="verlauf">
+  <div class="wrap ledger-layout">
+    <div class="ledger-side reveal">
+      <span class="eyebrow" data-en="05 · Changelog">05 · Verlauf</span>
+      <h2 class="dev-sec-title" data-en="What changed.">Was sich geändert hat.</h2>
+    </div>
+
+    <ol class="ledger-list reveal">
+      <li class="ledger-row">
+        <span class="ledger-num">2026-12</span>
+        <span class="ledger-title" data-en="Liquid Glass &amp; Open Developer Hub">Liquid Glass &amp; offener Developer-Bereich</span>
+        <span class="ledger-desc" data-en="Floating Liquid Glass navigation, optical surface depth across all pages, and a login-free Developer hub with Web Crypto tools, stack snippets, and open board.">Schwebende Liquid-Glass-Navigation, optische Glastiefe auf allen Seiten und offener Developer-Bereich mit lokalen Werkzeugen, Bausteinen und Board ohne Anmeldung.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-num">2026-12</span>
+        <span class="ledger-title" data-en="Media framing &amp; WCAG AA">Bild-Framing &amp; WCAG AA</span>
+        <span class="ledger-desc" data-en="16:10 gallery framing on Work, optical icon alignment across Shop and all 10 product pages, full DE/EN parity, and WCAG 2.1 AA contrast.">16:10-Galerie-Framing unter Arbeiten, optische Icon-Harmonie im Shop und auf allen 10 Produktseiten, vollständige DE/EN-Parität und WCAG-2.1-AA-Kontrast.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-num">2026-11</span>
+        <span class="ledger-title" data-en="Swiss Minimal rebuild">Swiss-Minimal-Neuaufbau</span>
+        <span class="ledger-desc" data-en="Consolidated to one stylesheet, two scripts, and a single-viewport dual-plane homepage with zero external dependencies.">Reduziert auf ein Stylesheet, zwei Skripte und eine ruhige Single-Viewport-Startseite ohne Fremd-Bibliotheken.</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="closing-sec">
+  <div class="wrap closing-inner reveal">
+    <span class="eyebrow" data-en="Direct line">Direkter Draht</span>
+    <h2 class="closing-title" data-en="Have a technical question?">Eine technische Frage?</h2>
+    <a class="closing-mail" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+    <div class="closing-actions">
+      <a class="btn btn-primary" href="kontakt.html" data-en="Contact form">Kontaktformular</a>
+      <a class="text-link text-link--muted" href="arbeiten.html"><span data-en="View work">Zu den Arbeiten</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-en="Copied.">Kopiert.</div>
+<div data-include="footer"></div>
+
+<script src="components.js"></script>
+<script src="main.js"></script>
+<script src="developer.js"></script>
+</body>
+</html>

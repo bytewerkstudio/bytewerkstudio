@@ -101,34 +101,47 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!window.matchMedia('(pointer: fine)').matches) return;
 
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  let tx = 0, ty = 0, cx = 0, cy = 0, gx = 26, gy = 18, tgx = 26, tgy = 18, raf = 0;
 
   function step() {
     cx += (tx - cx) * 0.08;
     cy += (ty - cy) * 0.08;
+    gx += (tgx - gx) * 0.08;
+    gy += (tgy - gy) * 0.08;
     body.style.setProperty('--px', cx.toFixed(2) + 'px');
     body.style.setProperty('--py', cy.toFixed(2) + 'px');
-    if (Math.abs(tx - cx) > 0.04 || Math.abs(ty - cy) > 0.04) {
+    body.style.setProperty('--gx', gx.toFixed(1) + '%');
+    body.style.setProperty('--gy', gy.toFixed(1) + '%');
+    if (
+      Math.abs(tx - cx) > 0.04 ||
+      Math.abs(ty - cy) > 0.04 ||
+      Math.abs(tgx - gx) > 0.12 ||
+      Math.abs(tgy - gy) > 0.12
+    ) {
       raf = requestAnimationFrame(step);
     } else {
       raf = 0;
     }
   }
 
-  function nudge(x, y) {
+  function nudge(x, y, sx, sy) {
     tx = x;
     ty = y;
+    tgx = sx;
+    tgy = sy;
     if (!raf) raf = requestAnimationFrame(step);
   }
 
   window.addEventListener('pointermove', (e) => {
-    const nx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
-    const ny = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
-    nudge(nx * 9, ny * 6);
+    const px = e.clientX / (window.innerWidth || 1);
+    const py = e.clientY / (window.innerHeight || 1);
+    const nx = (px - 0.5) * 2;
+    const ny = (py - 0.5) * 2;
+    nudge(nx * 9, ny * 6, 14 + px * 72, 10 + py * 68);
   }, { passive: true });
 
-  window.addEventListener('pointerleave', () => nudge(0, 0), { passive: true });
-  window.addEventListener('blur', () => nudge(0, 0));
+  window.addEventListener('pointerleave', () => nudge(0, 0, 26, 18), { passive: true });
+  window.addEventListener('blur', () => nudge(0, 0, 26, 18));
 })();
 
 /* ---------- Subtle scroll reveal ---------- */
@@ -468,6 +481,18 @@
     document.body.removeChild(ta);
   }
 
+  function copyText(value, onSuccess) {
+    if (!value) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(onSuccess).catch(() => legacyCopy(value, onSuccess));
+    } else {
+      legacyCopy(value, onSuccess);
+    }
+  }
+
+  window.bwToast = showToast;
+  window.bwCopyText = copyText;
+
   document.querySelectorAll('[data-toast-trigger]').forEach(el => {
     el.addEventListener('click', () => showToast());
   });
@@ -479,18 +504,12 @@
       if (!value) return;
       const isEn = document.documentElement.lang === 'en';
       const msg = isEn ? 'Email copied.' : 'E-Mail kopiert.';
-      const onSuccess = () => {
+      copyText(value, () => {
         showToast(msg);
         btn.classList.add('copied');
         clearTimeout(copiedTimer);
         copiedTimer = setTimeout(() => btn.classList.remove('copied'), 1800);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(onSuccess).catch(() => legacyCopy(value, onSuccess));
-      } else {
-        legacyCopy(value, onSuccess);
-      }
+      });
     });
   });
 })();

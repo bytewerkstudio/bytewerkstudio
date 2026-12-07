@@ -12,38 +12,52 @@
       <circle cx="20.75" cy="20.75" r="4.4" fill="none" stroke="#0a0a0a" stroke-width="2.2"/>
     </svg>`;
 
+  const DEV_ICON = `
+    <svg viewBox="0 0 16 16" class="nav-dev-icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="5.5 4.5 2 8 5.5 11.5"/>
+      <polyline points="10.5 4.5 14 8 10.5 11.5"/>
+      <line x1="9" y1="3.5" x2="7" y2="12.5"/>
+    </svg>`;
+
   const NAV_LINKS = [
-    { href: 'softwareentwicklung-ludwigshafen.html', de: 'Leistungen', en: 'Services', match: 'softwareentwicklung-ludwigshafen' },
-    { href: 'arbeiten.html',                         de: 'Arbeiten',   en: 'Work',     match: 'arbeiten' },
-    { href: 'shop.html',                             de: 'Shop',       en: 'Shop',     match: 'shop' },
-    { href: 'studio.html',                           de: 'Studio',     en: 'Studio',   match: 'studio' },
-    { href: 'kontakt.html',                          de: 'Kontakt',    en: 'Contact',  match: 'kontakt' },
+    { href: 'softwareentwicklung-ludwigshafen.html', de: 'Leistungen', en: 'Services',  match: 'softwareentwicklung-ludwigshafen' },
+    { href: 'arbeiten.html',                         de: 'Arbeiten',   en: 'Work',      match: 'arbeiten' },
+    { href: 'shop.html',                             de: 'Shop',       en: 'Shop',      match: 'shop' },
+    { href: 'developer.html',                        de: 'Developer',  en: 'Developer', match: 'developer', dev: true },
+    { href: 'studio.html',                           de: 'Studio',     en: 'Studio',    match: 'studio' },
+    { href: 'kontakt.html',                          de: 'Kontakt',    en: 'Contact',   match: 'kontakt' },
   ];
 
   const rawPage = location.pathname.split('/').pop();
   const page = (rawPage || 'index.html').replace(/\.html$/i, '') || 'index';
 
   const FOOTER_LINKS = [
-    { href: 'softwareentwicklung-ludwigshafen.html', de: 'Leistungen',  en: 'Services', match: 'softwareentwicklung-ludwigshafen' },
-    { href: 'arbeiten.html',                         de: 'Arbeiten',    en: 'Work',     match: 'arbeiten' },
-    { href: 'shop.html',                             de: 'Shop',        en: null,       match: 'shop' },
-    { href: 'studio.html',                           de: 'Studio',      en: null,       match: 'studio' },
-    { href: 'kontakt.html',                          de: 'Kontakt',     en: 'Contact',  match: 'kontakt' },
-    { href: 'impressum.html',                        de: 'Impressum',   en: 'Imprint',  match: 'impressum' },
-    { href: 'datenschutz.html',                      de: 'Datenschutz', en: 'Privacy',  match: 'datenschutz' },
-    { href: 'agb.html',                              de: 'AGB',         en: 'Terms',    match: 'agb' },
+    { href: 'softwareentwicklung-ludwigshafen.html', de: 'Leistungen',  en: 'Services',  match: 'softwareentwicklung-ludwigshafen' },
+    { href: 'arbeiten.html',                         de: 'Arbeiten',    en: 'Work',      match: 'arbeiten' },
+    { href: 'shop.html',                             de: 'Shop',        en: null,        match: 'shop' },
+    { href: 'developer.html',                        de: 'Developer',   en: null,        match: 'developer' },
+    { href: 'studio.html',                           de: 'Studio',      en: null,        match: 'studio' },
+    { href: 'kontakt.html',                          de: 'Kontakt',     en: 'Contact',   match: 'kontakt' },
+    { href: 'impressum.html',                        de: 'Impressum',   en: 'Imprint',   match: 'impressum' },
+    { href: 'datenschutz.html',                      de: 'Datenschutz', en: 'Privacy',   match: 'datenschutz' },
+    { href: 'agb.html',                              de: 'AGB',         en: 'Terms',     match: 'agb' },
   ];
 
   const langToggle = `
     <div class="lang-toggle" role="group" aria-label="Sprache / Language">
       <button type="button" data-lang-btn="de" aria-label="Deutsch">DE</button>
-      <span class="lang-sep" aria-hidden="true">/</span>
       <button type="button" data-lang-btn="en" aria-label="English">EN</button>
     </div>`;
 
   const linksHTML = () => NAV_LINKS.map(l => {
-    const active = l.match && page === l.match ? ' class="active" aria-current="page"' : '';
-    return `<a href="${l.href}"${active} data-en="${l.en}">${l.de}</a>`;
+    const isActive = l.match && page === l.match;
+    const classes = [l.dev ? 'nav-dev' : '', isActive ? 'active' : ''].filter(Boolean).join(' ');
+    const classAttr = classes ? ` class="${classes}"` : '';
+    const currentAttr = isActive ? ' aria-current="page"' : '';
+    if (l.dev) {
+      return `<a href="${l.href}"${classAttr}${currentAttr}><span class="nav-dev-label">${DEV_ICON}<span data-en="${l.en}">${l.de}</span></span></a>`;
+    }
+    return `<a href="${l.href}"${classAttr}${currentAttr} data-en="${l.en}">${l.de}</a>`;
   }).join('');
 
   const footerLinksHTML = () => FOOTER_LINKS.map(l => {
