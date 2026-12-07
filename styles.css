@@ -1399,11 +1399,6 @@ body.home-screen .nav-inner {
   object-position: left top;
 }
 
-.case-media img[src$="mastil-start-bg.jpg"],
-.pd-stage--photo img[src$="mastil-start-bg.jpg"] {
-  object-position: center center;
-}
-
 .case-media:hover img,
 .case-media:has(.case-media-link:focus-visible) img {
   transform: scale(1.018);
