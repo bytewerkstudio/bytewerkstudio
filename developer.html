@@ -8,11 +8,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title data-en="Developer — Bytewerk Studio">Developer — Bytewerk Studio</title>
-<meta name="description" content="Offener Developer-Bereich von Bytewerk Studio: lokale Browser-Werkzeuge, Code-Bausteine, offenes Board und Stack-Architektur — sofort nutzbar ohne Anmeldung.">
+<meta name="description" content="Offener Developer-Bereich von Bytewerk Studio: 6 lokale Browser-Werkzeuge (Web Crypto, Liquid Glass Studio, WCAG-Kontrast, Hash/Base64, CSP, JSON), Code-Bausteine und offenes Board — sofort nutzbar ohne Anmeldung.">
 <link rel="canonical" href="https://bytewerkstudio.com/developer.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Developer — Bytewerk Studio">
-<meta property="og:description" content="Lokale Entwickler-Werkzeuge, Code-Bausteine und offenes Board — direkt im Browser ohne Konto.">
+<meta property="og:description" content="6 lokale Entwickler-Werkzeuge, Code-Bausteine und offenes Board — direkt im Browser ohne Konto.">
 <meta property="og:url" content="https://bytewerkstudio.com/developer.html">
 <meta property="og:image" content="https://bytewerkstudio.com/media/hero-abstract.jpg">
 <meta property="og:site_name" content="Bytewerk Studio">
@@ -29,7 +29,7 @@
   "@type": "WebPage",
   "name": "Developer — Bytewerk Studio",
   "url": "https://bytewerkstudio.com/developer.html",
-  "description": "Offener Developer-Bereich von Bytewerk Studio mit lokalen Browser-Werkzeugen, Code-Bausteinen und offenem Board ohne Anmeldung.",
+  "description": "Offener Developer-Bereich von Bytewerk Studio mit sechs lokalen Browser-Werkzeugen, Code-Bausteinen und offenem Board ohne Anmeldung.",
   "inLanguage": "de-DE"
 }
 </script>
@@ -68,15 +68,18 @@
     <div class="sec-head-row reveal">
       <div>
         <span class="eyebrow" data-en="01 · Local tools">01 · Lokale Werkzeuge</span>
-        <h2 class="dev-sec-title" data-en="Zero backend. Runs on Web Crypto.">Kein Server. Läuft direkt im Browser.</h2>
-        <p class="dev-sec-sub" data-en="Nothing leaves your device — every password, CSP rule, JSON document, and UUID is computed locally.">
-          Nichts verlässt dein Gerät — Passwörter, CSP-Header, JSON und UUIDs werden vollständig lokal berechnet.
+        <h2 class="dev-sec-title" data-en="Zero backend. Runs directly in your browser.">Kein Server. Läuft direkt im Browser.</h2>
+        <p class="dev-sec-sub" data-en="Nothing leaves your device — six interactive tools for Web Crypto, Liquid Glass, WCAG contrast, CSP, and JSON run completely locally.">
+          Nichts verlässt dein Gerät — sechs interaktive Werkzeuge für Web Crypto, Liquid Glass, WCAG-Kontrast, CSP und JSON laufen vollständig lokal.
         </p>
       </div>
     </div>
 
     <div class="dev-tabs reveal" role="tablist" aria-label="Entwickler-Werkzeuge" data-en-aria="Developer tools">
       <button type="button" class="dev-tab" role="tab" id="tool-tab-pass" aria-controls="tool-panel-pass" aria-selected="true" data-dev-tab="tool" data-en="Password &amp; Entropy">Passwort &amp; Entropie</button>
+      <button type="button" class="dev-tab" role="tab" id="tool-tab-glass" aria-controls="tool-panel-glass" aria-selected="false" tabindex="-1" data-dev-tab="tool">Liquid Glass Studio</button>
+      <button type="button" class="dev-tab" role="tab" id="tool-tab-contrast" aria-controls="tool-panel-contrast" aria-selected="false" tabindex="-1" data-dev-tab="tool" data-en="WCAG Contrast">WCAG-Kontrast</button>
+      <button type="button" class="dev-tab" role="tab" id="tool-tab-crypto" aria-controls="tool-panel-crypto" aria-selected="false" tabindex="-1" data-dev-tab="tool">Hash &amp; Base64</button>
       <button type="button" class="dev-tab" role="tab" id="tool-tab-csp" aria-controls="tool-panel-csp" aria-selected="false" tabindex="-1" data-dev-tab="tool" data-en="CSP Builder">CSP-Builder</button>
       <button type="button" class="dev-tab" role="tab" id="tool-tab-json" aria-controls="tool-panel-json" aria-selected="false" tabindex="-1" data-dev-tab="tool">JSON &amp; UUID</button>
     </div>
@@ -116,7 +119,205 @@
       </div>
     </div>
 
-    <!-- Tool Panel 2: CSP Builder -->
+    <!-- Tool Panel 2: Liquid Glass Studio -->
+    <div class="dev-card" id="tool-panel-glass" role="tabpanel" aria-labelledby="tool-tab-glass" hidden>
+      <div class="dev-tool-grid">
+        <div>
+          <div class="dev-glass-stage" id="dev-glass-stage" data-backdrop="abstract">
+            <div class="dev-glass-sample" id="dev-glass-sample">
+              <span class="dev-glass-kicker" data-en="Liquid Glass · Live">Liquid Glass · Live</span>
+              <p class="dev-glass-title" data-en="Optical glass depth">Optische Glastiefe</p>
+              <p class="dev-glass-desc" data-en="Real-time backdrop refraction, specular rim highlight, and clean text contrast.">
+                Echtzeit-Lichtbrechung, feine Oberkante und sauberer Kontrast — direkt als CSS.
+              </p>
+              <p class="dev-glass-meta" id="dev-glass-meta">blur 24px · sat 180% · alpha 64% · r 18px</p>
+            </div>
+          </div>
+
+          <div class="dev-sub-row">
+            <span class="eyebrow" data-en="Backdrop">Hintergrund</span>
+            <div class="filter-row" role="group" aria-label="Hintergrund wählen" data-en-aria="Choose backdrop">
+              <button type="button" class="chip active" data-glass-bg="abstract" aria-pressed="true" data-en="Abstract">Abstrakt</button>
+              <button type="button" class="chip" data-glass-bg="light" aria-pressed="false" data-en="Light">Hell</button>
+              <button type="button" class="chip" data-glass-bg="dark" aria-pressed="false" data-en="Dark">Dunkel</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="dev-slider-stack">
+            <div>
+              <div class="dev-range-row">
+                <label for="dev-glass-blur">Blur</label>
+                <output for="dev-glass-blur" id="dev-glass-blur-val">24px</output>
+              </div>
+              <input class="dev-range" id="dev-glass-blur" type="range" min="4" max="40" value="24">
+            </div>
+
+            <div>
+              <div class="dev-range-row">
+                <label for="dev-glass-sat" data-en="Saturation">Sättigung</label>
+                <output for="dev-glass-sat" id="dev-glass-sat-val">180%</output>
+              </div>
+              <input class="dev-range" id="dev-glass-sat" type="range" min="100" max="220" value="180">
+            </div>
+
+            <div>
+              <div class="dev-range-row">
+                <label for="dev-glass-alpha" data-en="Opacity">Deckkraft</label>
+                <output for="dev-glass-alpha" id="dev-glass-alpha-val">64%</output>
+              </div>
+              <input class="dev-range" id="dev-glass-alpha" type="range" min="30" max="90" value="64">
+            </div>
+
+            <div>
+              <div class="dev-range-row">
+                <label for="dev-glass-radius">Radius</label>
+                <output for="dev-glass-radius" id="dev-glass-radius-val">18px</output>
+              </div>
+              <input class="dev-range" id="dev-glass-radius" type="range" min="8" max="32" value="18">
+            </div>
+          </div>
+
+          <pre class="dev-output-pre" id="dev-glass-css" aria-live="polite"></pre>
+          <div class="dev-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="dev-glass-copy" data-en="Copy CSS">CSS kopieren</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="dev-glass-reset" data-en="Reset">Zurücksetzen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool Panel 3: WCAG Contrast Checker -->
+    <div class="dev-card" id="tool-panel-contrast" role="tabpanel" aria-labelledby="tool-tab-contrast" hidden>
+      <div class="dev-tool-grid">
+        <div>
+          <div class="dev-contrast-preview" id="dev-ct-preview">
+            <div class="dev-contrast-top">
+              <span class="dev-contrast-tag" data-en="Live preview · WCAG 2.1">Vorschau · WCAG 2.1</span>
+              <span class="dev-contrast-ratio" id="dev-ct-ratio" aria-live="polite">19.80 : 1</span>
+            </div>
+            <p class="dev-contrast-large" data-en="Aa — Large heading (18 pt / 24 px)">Aa — Große Überschrift (18 pt / 24 px)</p>
+            <p class="dev-contrast-body" data-en="Body copy stays crisp and readable when text and background reach at least 4.5 : 1 contrast.">
+              Fließtext bleibt ruhig und lesbar, sobald Text und Hintergrund mindestens 4,5 : 1 Kontrast erreichen.
+            </p>
+          </div>
+
+          <div class="dev-wcag-grid" aria-live="polite">
+            <div class="dev-wcag-badge is-pass" id="dev-ct-aa-norm">
+              <span class="dev-wcag-label" data-en="AA Normal (≥ 4.5)">AA Normal (≥ 4,5)</span>
+              <span class="dev-wcag-state" id="dev-ct-aa-norm-state">—</span>
+            </div>
+            <div class="dev-wcag-badge is-pass" id="dev-ct-aa-large">
+              <span class="dev-wcag-label" data-en="AA Large (≥ 3.0)">AA Groß (≥ 3,0)</span>
+              <span class="dev-wcag-state" id="dev-ct-aa-large-state">—</span>
+            </div>
+            <div class="dev-wcag-badge is-pass" id="dev-ct-aaa-norm">
+              <span class="dev-wcag-label" data-en="AAA Normal (≥ 7.0)">AAA Normal (≥ 7,0)</span>
+              <span class="dev-wcag-state" id="dev-ct-aaa-norm-state">—</span>
+            </div>
+            <div class="dev-wcag-badge is-pass" id="dev-ct-aaa-large">
+              <span class="dev-wcag-label" data-en="AAA Large (≥ 4.5)">AAA Groß (≥ 4,5)</span>
+              <span class="dev-wcag-state" id="dev-ct-aaa-large-state">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="dev-color-grid">
+            <div>
+              <label class="eyebrow dev-label" for="dev-ct-fg-hex" data-en="Text color">Textfarbe</label>
+              <div class="dev-color-field">
+                <input class="dev-color-swatch" type="color" id="dev-ct-fg-picker" value="#0a0a0a" aria-label="Textfarbe wählen" data-en-aria="Pick text color">
+                <input class="dev-hex-input" type="text" id="dev-ct-fg-hex" value="#0A0A0A" maxlength="7" spellcheck="false" autocomplete="off">
+              </div>
+            </div>
+            <div>
+              <label class="eyebrow dev-label" for="dev-ct-bg-hex" data-en="Background">Hintergrund</label>
+              <div class="dev-color-field">
+                <input class="dev-color-swatch" type="color" id="dev-ct-bg-picker" value="#ffffff" aria-label="Hintergrundfarbe wählen" data-en-aria="Pick background color">
+                <input class="dev-hex-input" type="text" id="dev-ct-bg-hex" value="#FFFFFF" maxlength="7" spellcheck="false" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <p class="dev-status" id="dev-ct-status" aria-live="polite"></p>
+
+          <div class="dev-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="dev-ct-swap" data-en="Swap">Tauschen</button>
+            <button type="button" class="btn btn-primary btn-sm" id="dev-ct-copy" data-en="Copy CSS">CSS kopieren</button>
+          </div>
+
+          <span class="eyebrow dev-label dev-label--mt" data-en="Presets">Vorlagen</span>
+          <div class="dev-presets" role="group" aria-label="Farbvorlagen" data-en-aria="Color presets">
+            <button type="button" class="dev-preset dev-preset--ink" data-ct-fg="#0a0a0a" data-ct-bg="#ffffff" aria-pressed="true">
+              <span class="dev-preset-dot" aria-hidden="true"></span>
+              <span>Bytewerk Ink</span>
+            </button>
+            <button type="button" class="dev-preset dev-preset--muted" data-ct-fg="#5c5c63" data-ct-bg="#ffffff" aria-pressed="false">
+              <span class="dev-preset-dot" aria-hidden="true"></span>
+              <span>Muted</span>
+            </button>
+            <button type="button" class="dev-preset dev-preset--dark" data-ct-fg="#ffffff" data-ct-bg="#101114" aria-pressed="false">
+              <span class="dev-preset-dot" aria-hidden="true"></span>
+              <span>Dark Glass</span>
+            </button>
+            <button type="button" class="dev-preset dev-preset--accent" data-ct-fg="#ffffff" data-ct-bg="#1d4ed8" aria-pressed="false">
+              <span class="dev-preset-dot" aria-hidden="true"></span>
+              <span data-en="Accent">Akzent</span>
+            </button>
+          </div>
+
+          <pre class="dev-output-pre dev-output-pre--mt" id="dev-ct-css" aria-live="polite"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool Panel 4: Hash & Base64 (Web Crypto) -->
+    <div class="dev-card" id="tool-panel-crypto" role="tabpanel" aria-labelledby="tool-tab-crypto" hidden>
+      <div class="dev-tool-grid">
+        <div>
+          <label class="eyebrow dev-label" for="dev-crypto-in" data-en="Input (UTF-8 text or Base64)">Eingabe (UTF-8-Text oder Base64)</label>
+          <textarea class="dev-textarea" id="dev-crypto-in" spellcheck="false" aria-label="Eingabe für SHA-Hash und Base64" data-en-aria="Input for SHA hash and Base64">Bytewerk Studio — Swiss Minimalism &amp; Liquid Glass</textarea>
+
+          <div class="dev-sub-row">
+            <div class="filter-row" role="group" aria-label="Base64-Modus" data-en-aria="Base64 mode">
+              <button type="button" class="chip active" id="dev-b64-enc" data-b64-mode="encode" aria-pressed="true" data-en="Base64 Encode">Base64 kodieren</button>
+              <button type="button" class="chip" id="dev-b64-dec" data-b64-mode="decode" aria-pressed="false" data-en="Base64 Decode">Base64 dekodieren</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="dev-b64-apply" data-en="Use output">Ausgabe übernehmen</button>
+          </div>
+
+          <span class="eyebrow dev-label" id="dev-b64-label">Base64 (UTF-8)</span>
+          <div class="dev-output-box">
+            <code class="dev-output-code dev-output-code--sm" id="dev-b64-out" aria-live="polite">—</code>
+            <button type="button" class="dev-copy-dark" id="dev-b64-copy" data-en="Copy">Kopieren</button>
+          </div>
+          <p class="dev-status" id="dev-b64-status" aria-live="polite"></p>
+        </div>
+
+        <div>
+          <span class="eyebrow dev-label">SHA-256 (Web Crypto · Hex)</span>
+          <div class="dev-output-box">
+            <code class="dev-output-code dev-output-code--sm" id="dev-sha256-out" aria-live="polite">—</code>
+            <button type="button" class="dev-copy-dark" id="dev-sha256-copy" data-en="Copy">Kopieren</button>
+          </div>
+
+          <span class="eyebrow dev-label dev-label--mt">SHA-512 (Web Crypto · Hex)</span>
+          <div class="dev-output-box">
+            <code class="dev-output-code dev-output-code--sm" id="dev-sha512-out" aria-live="polite">—</code>
+            <button type="button" class="dev-copy-dark" id="dev-sha512-copy" data-en="Copy">Kopieren</button>
+          </div>
+
+          <p class="dev-status" id="dev-hash-status" aria-live="polite"></p>
+          <p class="dev-code-note" data-en="Computed in real time via crypto.subtle.digest() and UTF-8 TextEncoder — full support for umlauts and Unicode, zero server requests.">
+            Echtzeit-Berechnung über crypto.subtle.digest() und UTF-8-TextEncoder — volle Unterstützung für Umlaute und Unicode, ohne Server-Anfrage.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool Panel 5: CSP Builder -->
     <div class="dev-card" id="tool-panel-csp" role="tabpanel" aria-labelledby="tool-tab-csp" hidden>
       <div class="dev-tool-grid">
         <div>
@@ -140,7 +341,7 @@
       </div>
     </div>
 
-    <!-- Tool Panel 3: JSON & UUID -->
+    <!-- Tool Panel 6: JSON & UUID -->
     <div class="dev-card" id="tool-panel-json" role="tabpanel" aria-labelledby="tool-tab-json" hidden>
       <div class="dev-tool-grid">
         <div>
@@ -364,8 +565,8 @@ export function trapKeydown(event, container, onEscape) {
     </div>
 
     <div class="dev-thread-list reveal" id="dev-thread-list" aria-live="polite"></div>
-    <p class="dev-board-note" data-en="No account required. Your posts and replies stay saved in this browser and can be sent to Haqmalh@icloud.com with one click.">
-      Kein Konto nötig. Deine Beiträge und Antworten bleiben in diesem Browser gespeichert und lassen sich mit einem Klick an Haqmalh@icloud.com senden.
+    <p class="dev-board-note" data-en="No account required. Your posts and replies stay saved in this browser and can be sent to kontakt@bytewerkstudio.com with one click.">
+      Kein Konto nötig. Deine Beiträge und Antworten bleiben in diesem Browser gespeichert und lassen sich mit einem Klick an kontakt@bytewerkstudio.com senden.
     </p>
   </div>
 </section>
@@ -427,6 +628,11 @@ export function trapKeydown(event, container, onEscape) {
     <ol class="ledger-list reveal">
       <li class="ledger-row">
         <span class="ledger-num">2026-12</span>
+        <span class="ledger-title" data-en="Six local browser tools">Sechs lokale Browser-Werkzeuge</span>
+        <span class="ledger-desc" data-en="Expanded the login-free playground with Liquid Glass Studio, WCAG 2.1 contrast checker, and real-time SHA-256/SHA-512 &amp; UTF-8 Base64 via Web Crypto.">Werkzeug-Bereich ohne Anmeldung um Liquid Glass Studio, WCAG-2.1-Kontrast-Rechner sowie SHA-256/SHA-512 &amp; UTF-8-Base64 (Web Crypto) erweitert.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-num">2026-12</span>
         <span class="ledger-title" data-en="Liquid Glass &amp; Open Developer Hub">Liquid Glass &amp; offener Developer-Bereich</span>
         <span class="ledger-desc" data-en="Floating Liquid Glass navigation, optical surface depth across all pages, and a login-free Developer hub with Web Crypto tools, stack snippets, and open board.">Schwebende Liquid-Glass-Navigation, optische Glastiefe auf allen Seiten und offener Developer-Bereich mit lokalen Werkzeugen, Bausteinen und Board ohne Anmeldung.</span>
       </li>
@@ -448,7 +654,7 @@ export function trapKeydown(event, container, onEscape) {
   <div class="wrap closing-inner reveal">
     <span class="eyebrow" data-en="Direct line">Direkter Draht</span>
     <h2 class="closing-title" data-en="Have a technical question?">Eine technische Frage?</h2>
-    <a class="closing-mail" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+    <a class="closing-mail" href="mailto:kontakt@bytewerkstudio.com">kontakt@bytewerkstudio.com</a>
     <div class="closing-actions">
       <a class="btn btn-primary" href="kontakt.html" data-en="Contact form">Kontaktformular</a>
       <a class="text-link text-link--muted" href="arbeiten.html"><span data-en="View work">Zu den Arbeiten</span> <span class="arr" aria-hidden="true">→</span></a>

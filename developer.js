@@ -21,9 +21,16 @@
     const done = () => {
       toast(T(msgDe, msgEn));
       if (btn) {
-        const prev = btn.textContent;
+        if (btn._bwCopyTimer) clearTimeout(btn._bwCopyTimer);
+        if (btn._bwBaseDe === undefined) {
+          btn._bwBaseDe = btn.dataset.de || btn.textContent;
+          btn._bwBaseEn = btn.dataset.en || btn.textContent;
+        }
         btn.textContent = T('Kopiert', 'Copied');
-        setTimeout(() => { btn.textContent = prev; }, 1500);
+        btn._bwCopyTimer = setTimeout(() => {
+          btn.textContent = isEn() ? btn._bwBaseEn : btn._bwBaseDe;
+          btn._bwCopyTimer = null;
+        }, 1500);
       }
     };
     if (typeof window.bwCopyText === 'function') {
@@ -60,6 +67,9 @@
         e.preventDefault();
         activate(next);
         next.focus();
+        if (typeof next.scrollIntoView === 'function') {
+          next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
       });
     });
   }
@@ -158,7 +168,479 @@
   }
   generatePassword();
 
-  /* ---------- Tool 2: CSP Builder ---------- */
+  /* ---------- Tool 2: Liquid Glass Studio ---------- */
+  const glassStage = document.getElementById('dev-glass-stage');
+  const glassSample = document.getElementById('dev-glass-sample');
+  const glassMeta = document.getElementById('dev-glass-meta');
+  const glassCssOut = document.getElementById('dev-glass-css');
+  const glassCopyBtn = document.getElementById('dev-glass-copy');
+  const glassResetBtn = document.getElementById('dev-glass-reset');
+  const glassBgBtns = [...document.querySelectorAll('[data-glass-bg]')];
+  const glassInputs = {
+    blur: document.getElementById('dev-glass-blur'),
+    sat: document.getElementById('dev-glass-sat'),
+    alpha: document.getElementById('dev-glass-alpha'),
+    radius: document.getElementById('dev-glass-radius')
+  };
+  const glassVals = {
+    blur: document.getElementById('dev-glass-blur-val'),
+    sat: document.getElementById('dev-glass-sat-val'),
+    alpha: document.getElementById('dev-glass-alpha-val'),
+    radius: document.getElementById('dev-glass-radius-val')
+  };
+
+  const GLASS_DEFAULTS = { blur: 24, sat: 180, alpha: 64, radius: 18, backdrop: 'abstract' };
+  let glassBackdrop = GLASS_DEFAULTS.backdrop;
+  let lastGlassCss = '';
+
+  function renderLiquidGlass() {
+    if (!glassSample || !glassInputs.blur) return;
+    const blur = Number(glassInputs.blur.value || GLASS_DEFAULTS.blur);
+    const sat = Number(glassInputs.sat.value || GLASS_DEFAULTS.sat);
+    const alphaPct = Number(glassInputs.alpha.value || GLASS_DEFAULTS.alpha);
+    const radius = Number(glassInputs.radius.value || GLASS_DEFAULTS.radius);
+    const alphaDec = (alphaPct / 100).toFixed(2);
+
+    glassSample.style.setProperty('--lg-blur', `${blur}px`);
+    glassSample.style.setProperty('--lg-sat', `${sat}%`);
+    glassSample.style.setProperty('--lg-alpha', alphaDec);
+    glassSample.style.setProperty('--lg-radius', `${radius}px`);
+
+    if (glassStage) glassStage.dataset.backdrop = glassBackdrop;
+    if (glassVals.blur) glassVals.blur.textContent = `${blur}px`;
+    if (glassVals.sat) glassVals.sat.textContent = `${sat}%`;
+    if (glassVals.alpha) glassVals.alpha.textContent = `${alphaPct}%`;
+    if (glassVals.radius) glassVals.radius.textContent = `${radius}px`;
+    if (glassMeta) {
+      glassMeta.textContent = `blur ${blur}px · sat ${sat}% · alpha ${alphaPct}% · r ${radius}px`;
+    }
+
+    const isDark = glassBackdrop === 'dark';
+    lastGlassCss = isDark
+      ? `.liquid-glass {\n  background: rgba(24, 25, 30, ${alphaDec});\n  backdrop-filter: blur(${blur}px) saturate(${sat}%);\n  -webkit-backdrop-filter: blur(${blur}px) saturate(${sat}%);\n  border: 1px solid rgba(255, 255, 255, 0.22);\n  border-radius: ${radius}px;\n  box-shadow:\n    0 18px 44px rgba(0, 0, 0, 0.42),\n    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),\n    inset 0 -1px 0 rgba(0, 0, 0, 0.35);\n}`
+      : `.liquid-glass {\n  background: rgba(255, 255, 255, ${alphaDec});\n  backdrop-filter: blur(${blur}px) saturate(${sat}%);\n  -webkit-backdrop-filter: blur(${blur}px) saturate(${sat}%);\n  border: 1px solid rgba(255, 255, 255, 0.78);\n  border-radius: ${radius}px;\n  box-shadow:\n    0 16px 40px rgba(10, 10, 10, 0.12),\n    0 0 0 1px rgba(10, 10, 10, 0.08),\n    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),\n    inset 0 -1px 0 rgba(10, 10, 10, 0.05);\n}`;
+
+    if (glassCssOut) glassCssOut.textContent = lastGlassCss;
+  }
+
+  function setGlassBackdrop(mode) {
+    glassBackdrop = mode;
+    glassBgBtns.forEach(btn => {
+      const active = btn.dataset.glassBg === mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    renderLiquidGlass();
+  }
+
+  Object.values(glassInputs).forEach(el => {
+    if (el) el.addEventListener('input', renderLiquidGlass);
+  });
+  glassBgBtns.forEach(btn => {
+    btn.addEventListener('click', () => setGlassBackdrop(btn.dataset.glassBg || 'abstract'));
+  });
+  if (glassCopyBtn) {
+    glassCopyBtn.addEventListener('click', () =>
+      copyWithFeedback(lastGlassCss, glassCopyBtn, 'Liquid-Glass-CSS kopiert.', 'Liquid Glass CSS copied.')
+    );
+  }
+  if (glassResetBtn) {
+    glassResetBtn.addEventListener('click', () => {
+      if (glassInputs.blur) glassInputs.blur.value = String(GLASS_DEFAULTS.blur);
+      if (glassInputs.sat) glassInputs.sat.value = String(GLASS_DEFAULTS.sat);
+      if (glassInputs.alpha) glassInputs.alpha.value = String(GLASS_DEFAULTS.alpha);
+      if (glassInputs.radius) glassInputs.radius.value = String(GLASS_DEFAULTS.radius);
+      setGlassBackdrop(GLASS_DEFAULTS.backdrop);
+      toast(T('Standardwerte wiederhergestellt.', 'Defaults restored.'));
+    });
+  }
+  renderLiquidGlass();
+
+  /* ---------- Tool 3: WCAG 2.1 Contrast Checker ---------- */
+  const ctPreview = document.getElementById('dev-ct-preview');
+  const ctRatioEl = document.getElementById('dev-ct-ratio');
+  const ctFgPicker = document.getElementById('dev-ct-fg-picker');
+  const ctFgHex = document.getElementById('dev-ct-fg-hex');
+  const ctBgPicker = document.getElementById('dev-ct-bg-picker');
+  const ctBgHex = document.getElementById('dev-ct-bg-hex');
+  const ctStatus = document.getElementById('dev-ct-status');
+  const ctSwapBtn = document.getElementById('dev-ct-swap');
+  const ctCopyBtn = document.getElementById('dev-ct-copy');
+  const ctCssOut = document.getElementById('dev-ct-css');
+  const ctPresetBtns = [...document.querySelectorAll('[data-ct-fg][data-ct-bg]')];
+  const ctBadges = {
+    aaNorm: { wrap: document.getElementById('dev-ct-aa-norm'), state: document.getElementById('dev-ct-aa-norm-state'), min: 4.5 },
+    aaLarge: { wrap: document.getElementById('dev-ct-aa-large'), state: document.getElementById('dev-ct-aa-large-state'), min: 3.0 },
+    aaaNorm: { wrap: document.getElementById('dev-ct-aaa-norm'), state: document.getElementById('dev-ct-aaa-norm-state'), min: 7.0 },
+    aaaLarge: { wrap: document.getElementById('dev-ct-aaa-large'), state: document.getElementById('dev-ct-aaa-large-state'), min: 4.5 }
+  };
+
+  let ctFg = '#0a0a0a';
+  let ctBg = '#ffffff';
+  let ctHasError = false;
+  let lastContrastCss = '';
+
+  function normalizeHex(raw) {
+    const clean = String(raw || '').trim().replace(/^#/, '');
+    if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+      return '#' + clean.split('').map(c => c + c).join('').toLowerCase();
+    }
+    if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+      return '#' + clean.toLowerCase();
+    }
+    return null;
+  }
+
+  function channelLuminance(v) {
+    const s = v / 255;
+    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  }
+
+  function relativeLuminance(hex) {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return 0.2126 * channelLuminance(r) + 0.7152 * channelLuminance(g) + 0.0722 * channelLuminance(b);
+  }
+
+  function computeContrastRatio(fg, bg) {
+    const l1 = relativeLuminance(fg);
+    const l2 = relativeLuminance(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function setContrastStatus(hasErr) {
+    ctHasError = hasErr;
+    if (!ctStatus) return;
+    ctStatus.classList.toggle('is-error', hasErr);
+    ctStatus.textContent = hasErr
+      ? T('Bitte gültigen Hex-Wert eingeben (z. B. #0A0A0A).', 'Please enter a valid hex color (e.g. #0A0A0A).')
+      : '';
+  }
+
+  function renderContrast(syncInputs) {
+    if (!ctPreview) return;
+    if (syncInputs) {
+      if (ctFgPicker) ctFgPicker.value = ctFg;
+      if (ctFgHex) ctFgHex.value = ctFg.toUpperCase();
+      if (ctBgPicker) ctBgPicker.value = ctBg;
+      if (ctBgHex) ctBgHex.value = ctBg.toUpperCase();
+    }
+
+    ctPreview.style.setProperty('--ct-fg', ctFg);
+    ctPreview.style.setProperty('--ct-bg', ctBg);
+
+    const ratio = computeContrastRatio(ctFg, ctBg);
+    const ratioStr = `${ratio.toFixed(2)} : 1`;
+    if (ctRatioEl) ctRatioEl.textContent = ratioStr;
+
+    Object.values(ctBadges).forEach(b => {
+      const pass = ratio >= b.min;
+      if (b.wrap) {
+        b.wrap.classList.toggle('is-pass', pass);
+        b.wrap.classList.toggle('is-fail', !pass);
+      }
+      if (b.state) b.state.textContent = pass ? T('Bestanden', 'Pass') : T('Fehlt', 'Fail');
+    });
+
+    const level = ratio >= 7.0 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3.0 ? 'AA Large' : 'Fail';
+    lastContrastCss = `color: ${ctFg};\nbackground-color: ${ctBg};\n/* WCAG 2.1: ${ratioStr} (${level}) */`;
+    if (ctCssOut) ctCssOut.textContent = lastContrastCss;
+
+    ctPresetBtns.forEach(btn => {
+      const match = (btn.dataset.ctFg || '').toLowerCase() === ctFg && (btn.dataset.ctBg || '').toLowerCase() === ctBg;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-pressed', String(match));
+    });
+
+    setContrastStatus(ctHasError);
+  }
+
+  if (ctFgPicker) {
+    ctFgPicker.addEventListener('input', () => {
+      const hex = normalizeHex(ctFgPicker.value);
+      if (!hex) return;
+      ctFg = hex;
+      ctHasError = false;
+      if (ctFgHex) ctFgHex.value = hex.toUpperCase();
+      renderContrast(false);
+    });
+  }
+  if (ctBgPicker) {
+    ctBgPicker.addEventListener('input', () => {
+      const hex = normalizeHex(ctBgPicker.value);
+      if (!hex) return;
+      ctBg = hex;
+      ctHasError = false;
+      if (ctBgHex) ctBgHex.value = hex.toUpperCase();
+      renderContrast(false);
+    });
+  }
+  if (ctFgHex) {
+    ctFgHex.addEventListener('input', () => {
+      const hex = normalizeHex(ctFgHex.value);
+      if (hex) {
+        ctFg = hex;
+        ctHasError = false;
+        if (ctFgPicker) ctFgPicker.value = hex;
+        renderContrast(false);
+      } else {
+        setContrastStatus(true);
+      }
+    });
+    ctFgHex.addEventListener('blur', () => {
+      ctHasError = false;
+      renderContrast(true);
+    });
+  }
+  if (ctBgHex) {
+    ctBgHex.addEventListener('input', () => {
+      const hex = normalizeHex(ctBgHex.value);
+      if (hex) {
+        ctBg = hex;
+        ctHasError = false;
+        if (ctBgPicker) ctBgPicker.value = hex;
+        renderContrast(false);
+      } else {
+        setContrastStatus(true);
+      }
+    });
+    ctBgHex.addEventListener('blur', () => {
+      ctHasError = false;
+      renderContrast(true);
+    });
+  }
+  if (ctSwapBtn) {
+    ctSwapBtn.addEventListener('click', () => {
+      const tmp = ctFg;
+      ctFg = ctBg;
+      ctBg = tmp;
+      ctHasError = false;
+      renderContrast(true);
+    });
+  }
+  ctPresetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const fg = normalizeHex(btn.dataset.ctFg);
+      const bg = normalizeHex(btn.dataset.ctBg);
+      if (!fg || !bg) return;
+      ctFg = fg;
+      ctBg = bg;
+      ctHasError = false;
+      renderContrast(true);
+    });
+  });
+  if (ctCopyBtn) {
+    ctCopyBtn.addEventListener('click', () =>
+      copyWithFeedback(lastContrastCss, ctCopyBtn, 'Farb-CSS kopiert.', 'Color CSS copied.')
+    );
+  }
+  renderContrast(true);
+
+  /* ---------- Tool 4: Hash & Base64 (Web Crypto) ---------- */
+  const cryptoIn = document.getElementById('dev-crypto-in');
+  const b64ModeBtns = [...document.querySelectorAll('[data-b64-mode]')];
+  const b64ApplyBtn = document.getElementById('dev-b64-apply');
+  const b64Label = document.getElementById('dev-b64-label');
+  const b64Out = document.getElementById('dev-b64-out');
+  const b64CopyBtn = document.getElementById('dev-b64-copy');
+  const b64Status = document.getElementById('dev-b64-status');
+  const sha256Out = document.getElementById('dev-sha256-out');
+  const sha256CopyBtn = document.getElementById('dev-sha256-copy');
+  const sha512Out = document.getElementById('dev-sha512-out');
+  const sha512CopyBtn = document.getElementById('dev-sha512-copy');
+  const hashStatus = document.getElementById('dev-hash-status');
+
+  const utf8Encoder = typeof TextEncoder === 'function' ? new TextEncoder() : null;
+  const utf8Decoder = typeof TextDecoder === 'function' ? new TextDecoder('utf-8', { fatal: true }) : null;
+
+  let b64Mode = 'encode';
+  let lastB64Val = '';
+  let lastSha256Val = '';
+  let lastSha512Val = '';
+  let hashJobSeq = 0;
+
+  function utf8ToBase64(str) {
+    const bytes = utf8Encoder ? utf8Encoder.encode(str) : new Uint8Array(0);
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(raw) {
+    const cleaned = String(raw || '').trim().replace(/\s+/g, '');
+    if (!cleaned) return '';
+    const normalized = cleaned.replace(/-/g, '+').replace(/_/g, '/');
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(normalized) || normalized.length % 4 === 1) {
+      throw new Error('INVALID_BASE64');
+    }
+    const padLen = (4 - (normalized.length % 4)) % 4;
+    const bin = atob(normalized + '='.repeat(padLen));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (!utf8Decoder) throw new Error('NO_DECODER');
+    return utf8Decoder.decode(bytes);
+  }
+
+  async function digestHex(algo, bytes) {
+    const buf = await crypto.subtle.digest(algo, bytes);
+    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function updateBase64() {
+    if (!cryptoIn || !b64Out) return;
+    const val = cryptoIn.value;
+    if (b64Label) {
+      b64Label.textContent = b64Mode === 'encode'
+        ? T('Base64-Ausgabe (UTF-8)', 'Base64 output (UTF-8)')
+        : T('Dekodierter Text (UTF-8)', 'Decoded text (UTF-8)');
+    }
+
+    if (!val) {
+      lastB64Val = '';
+      b64Out.textContent = '—';
+      if (b64Status) {
+        b64Status.classList.remove('is-error');
+        b64Status.textContent = T('Bereit für Eingabe.', 'Ready for input.');
+      }
+      return;
+    }
+
+    try {
+      if (b64Mode === 'encode') {
+        lastB64Val = utf8ToBase64(val);
+        b64Out.textContent = lastB64Val;
+        if (b64Status) {
+          b64Status.classList.remove('is-error');
+          b64Status.textContent = T(
+            `Kodiert · ${lastB64Val.length} Base64-Zeichen`,
+            `Encoded · ${lastB64Val.length} Base64 chars`
+          );
+        }
+      } else {
+        lastB64Val = base64ToUtf8(val);
+        b64Out.textContent = lastB64Val || '—';
+        if (b64Status) {
+          b64Status.classList.remove('is-error');
+          const outBytes = utf8Encoder ? utf8Encoder.encode(lastB64Val).length : lastB64Val.length;
+          b64Status.textContent = T(
+            `Dekodiert · ${outBytes} UTF-8-Bytes`,
+            `Decoded · ${outBytes} UTF-8 bytes`
+          );
+        }
+      }
+    } catch (_) {
+      lastB64Val = '';
+      b64Out.textContent = '—';
+      if (b64Status) {
+        b64Status.classList.add('is-error');
+        b64Status.textContent = T(
+          'Ungültige Base64- oder UTF-8-Zeichenkette.',
+          'Invalid Base64 or UTF-8 sequence.'
+        );
+      }
+    }
+  }
+
+  async function updateHashes() {
+    if (!cryptoIn || !sha256Out || !sha512Out) return;
+    const job = ++hashJobSeq;
+    const text = cryptoIn.value;
+    const bytes = utf8Encoder ? utf8Encoder.encode(text) : new Uint8Array(0);
+
+    if (!window.crypto || !window.crypto.subtle) {
+      lastSha256Val = '';
+      lastSha512Val = '';
+      sha256Out.textContent = '—';
+      sha512Out.textContent = '—';
+      if (hashStatus) {
+        hashStatus.classList.add('is-error');
+        hashStatus.textContent = T(
+          'Web Crypto benötigt HTTPS oder localhost.',
+          'Web Crypto requires HTTPS or localhost.'
+        );
+      }
+      return;
+    }
+
+    try {
+      const [h256, h512] = await Promise.all([
+        digestHex('SHA-256', bytes),
+        digestHex('SHA-512', bytes)
+      ]);
+      if (job !== hashJobSeq) return;
+      lastSha256Val = h256;
+      lastSha512Val = h512;
+      sha256Out.textContent = h256;
+      sha512Out.textContent = h512;
+      if (hashStatus) {
+        hashStatus.classList.remove('is-error');
+        hashStatus.textContent = T(
+          `${bytes.length} UTF-8-Bytes · SHA-256 (64 Zeichen) · SHA-512 (128 Zeichen)`,
+          `${bytes.length} UTF-8 bytes · SHA-256 (64 chars) · SHA-512 (128 chars)`
+        );
+      }
+    } catch (_) {
+      if (job !== hashJobSeq) return;
+      lastSha256Val = '';
+      lastSha512Val = '';
+      sha256Out.textContent = '—';
+      sha512Out.textContent = '—';
+      if (hashStatus) {
+        hashStatus.classList.add('is-error');
+        hashStatus.textContent = T('Hash-Berechnung fehlgeschlagen.', 'Hash calculation failed.');
+      }
+    }
+  }
+
+  function renderCryptoTool() {
+    updateBase64();
+    updateHashes();
+  }
+
+  function setB64Mode(mode) {
+    b64Mode = mode === 'decode' ? 'decode' : 'encode';
+    b64ModeBtns.forEach(btn => {
+      const active = btn.dataset.b64Mode === b64Mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    updateBase64();
+  }
+
+  if (cryptoIn) cryptoIn.addEventListener('input', renderCryptoTool);
+  b64ModeBtns.forEach(btn => {
+    btn.addEventListener('click', () => setB64Mode(btn.dataset.b64Mode));
+  });
+  if (b64ApplyBtn) {
+    b64ApplyBtn.addEventListener('click', () => {
+      if (!cryptoIn || !lastB64Val) return;
+      cryptoIn.value = lastB64Val;
+      setB64Mode(b64Mode === 'encode' ? 'decode' : 'encode');
+      updateHashes();
+    });
+  }
+  if (b64CopyBtn) {
+    b64CopyBtn.addEventListener('click', () =>
+      copyWithFeedback(lastB64Val, b64CopyBtn, 'Base64-Ausgabe kopiert.', 'Base64 output copied.')
+    );
+  }
+  if (sha256CopyBtn) {
+    sha256CopyBtn.addEventListener('click', () =>
+      copyWithFeedback(lastSha256Val, sha256CopyBtn, 'SHA-256 kopiert.', 'SHA-256 copied.')
+    );
+  }
+  if (sha512CopyBtn) {
+    sha512CopyBtn.addEventListener('click', () =>
+      copyWithFeedback(lastSha512Val, sha512CopyBtn, 'SHA-512 kopiert.', 'SHA-512 copied.')
+    );
+  }
+  renderCryptoTool();
+
+  /* ---------- Tool 5: CSP Builder ---------- */
   const cspOut = document.getElementById('dev-csp-out');
   const cspFlags = {
     fonts: document.getElementById('csp-fonts'),
@@ -208,7 +690,7 @@
   }
   renderCsp();
 
-  /* ---------- Tool 3: JSON Formatter & UUID v4 ---------- */
+  /* ---------- Tool 6: JSON Formatter & UUID v4 ---------- */
   const jsonIn = document.getElementById('dev-json-in');
   const jsonStatus = document.getElementById('dev-json-status');
   const jsonPretty = document.getElementById('dev-json-pretty');
@@ -217,6 +699,19 @@
   const uuidOut = document.getElementById('dev-uuid-out');
   const uuidGen = document.getElementById('dev-uuid-gen');
   const uuidCopy = document.getElementById('dev-uuid-copy');
+
+  function updateJsonStatus() {
+    if (!jsonIn || !jsonStatus) return;
+    try {
+      JSON.parse(jsonIn.value);
+      const bytes = new Blob([jsonIn.value]).size;
+      jsonStatus.classList.remove('is-error');
+      jsonStatus.textContent = T(`Gültiges JSON · ${bytes} Bytes`, `Valid JSON · ${bytes} bytes`);
+    } catch (err) {
+      jsonStatus.classList.add('is-error');
+      jsonStatus.textContent = T('Syntaxfehler: ', 'Syntax error: ') + err.message;
+    }
+  }
 
   function formatJson(indent) {
     if (!jsonIn || !jsonStatus) return;
@@ -239,17 +734,7 @@
     jsonCopy.addEventListener('click', () => copyWithFeedback(jsonIn ? jsonIn.value : '', jsonCopy, 'JSON kopiert.', 'JSON copied.'));
   }
   if (jsonIn) {
-    jsonIn.addEventListener('input', () => {
-      try {
-        JSON.parse(jsonIn.value);
-        const bytes = new Blob([jsonIn.value]).size;
-        jsonStatus.classList.remove('is-error');
-        jsonStatus.textContent = T(`Gültiges JSON · ${bytes} Bytes`, `Valid JSON · ${bytes} bytes`);
-      } catch (err) {
-        jsonStatus.classList.add('is-error');
-        jsonStatus.textContent = T('Syntaxfehler: ', 'Syntax error: ') + err.message;
-      }
-    });
+    jsonIn.addEventListener('input', updateJsonStatus);
     formatJson(2);
   }
 
@@ -565,7 +1050,7 @@
         mailLink.className = 'text-link text-link--muted';
         const subject = `[Developer] ${thread.title}`;
         const mailBody = `${thread.body}\n\n— ${thread.author}`;
-        mailLink.href = `mailto:Haqmalh@icloud.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+        mailLink.href = `mailto:kontakt@bytewerkstudio.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
         mailLink.textContent = T('Per E-Mail an Bytewerk senden →', 'Send to Bytewerk via email →');
         foot.appendChild(mailLink);
 
@@ -675,6 +1160,9 @@
 
   document.addEventListener('bw:lang', () => {
     updatePasswordMeta();
+    renderContrast(false);
+    renderCryptoTool();
+    updateJsonStatus();
     renderBoard();
   });
 
