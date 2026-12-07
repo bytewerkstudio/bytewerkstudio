@@ -36,5 +36,6 @@ Statische Website für bytewerkstudio.com. GitHub Pages veröffentlicht direkt a
 | `styles.css` | Einziges Stylesheet — Schweizer Minimalismus & Liquid Glass (`#ffffff`, `#0a0a0a`, optische Glasflächen) |
 | `components.js` | Gemeinsamer Floating-Glass-Header (inkl. Developer), Footer und DE/EN-Sprachumschaltung |
 | `main.js` | Mobiles Menü, Scroll-Reveal, Shop-/Arbeiten-Filter, Kontaktformular, Toasts |
-| `developer.js` | Lokale Developer-Werkzeuge (Web Crypto, CSP, JSON/UUID), Code-Copy & offenes Board ohne Login |
+| `services.js` | Interaktiver 4-Schritte-Prozess, Projekt- & Zeitrahmen-Rechner sowie Stack-Vergleich auf `softwareentwicklung-ludwigshafen.html` |
+| `developer.js` | Lokale Developer-Werkzeuge (Web Crypto, Liquid Glass Studio, WCAG-Kontrast, CSP, JSON/UUID), Code-Copy & offenes Board ohne Login |
 | `logo.svg` | Monochromes Marken-Icon |
