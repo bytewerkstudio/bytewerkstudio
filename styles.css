@@ -2921,11 +2921,13 @@ body.home-screen .nav-inner {
   white-space: nowrap;
 }
 
+.dev-wcag-badge.is-pass .dev-wcag-state,
 .dev-wcag-state.is-pass {
   color: #146c34;
   background: rgba(22, 163, 74, 0.12);
 }
 
+.dev-wcag-badge.is-fail .dev-wcag-state,
 .dev-wcag-state.is-fail {
   color: #b91c1c;
   background: rgba(185, 28, 28, 0.10);
