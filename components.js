@@ -93,7 +93,7 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobiles Menü" data-en-aria="Mobile menu" aria-hidden="true" inert>
       ${linksHTML()}
       <div class="mobile-menu-foot">
-        <a class="footer-mail" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+        <a class="footer-mail" href="mailto:kontakt@bytewerkstudio.com">kontakt@bytewerkstudio.com</a>
         ${langToggle}
       </div>
     </nav>`;
@@ -106,7 +106,7 @@
             ${LOGO}
             <span class="brand-name">Bytewerk <span>Studio</span></span>
           </a>
-          <a class="footer-mail" href="mailto:Haqmalh@icloud.com">Haqmalh@icloud.com</a>
+          <a class="footer-mail" href="mailto:kontakt@bytewerkstudio.com">kontakt@bytewerkstudio.com</a>
         </div>
         <div class="footer-row footer-row--bottom">
           <span>© <span data-year>2026</span> Bytewerk Studio · Ludwigshafen am Rhein</span>

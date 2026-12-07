@@ -443,7 +443,7 @@
         ].join('\n');
 
     const href =
-      'mailto:Haqmalh@icloud.com?subject=' +
+      'mailto:kontakt@bytewerkstudio.com?subject=' +
       encodeURIComponent(subject) +
       '&body=' +
       encodeURIComponent(body);
